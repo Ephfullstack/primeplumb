@@ -1,0 +1,107 @@
+---
+import Icon from './Icon.astro';
+
+const services = [
+  {
+    icon: 'flame',
+    title: 'New Boiler Installation',
+    desc: 'A-rated combi, system, or regular boiler. Supply and fit with free smart thermostat, service, and filter.',
+    href: '/new-boilers',
+    cta: 'Get a quote',
+    highlight: true,
+  },
+  {
+    icon: 'wrench',
+    title: 'Boiler Repair',
+    desc: 'Fast diagnosis and repair of all major boiler brands. Same-day and next-day appointments available.',
+    href: '/services#repair',
+    cta: 'Book a repair',
+  },
+  {
+    icon: 'cog',
+    title: 'Annual Boiler Service',
+    desc: 'Keep your warranty valid and catch faults early. Full Gas Safe service with written report.',
+    href: '/services#service',
+    cta: 'Book a service',
+  },
+  {
+    icon: 'droplet',
+    title: 'Plumbing & Heating',
+    desc: 'Leaks, radiators, cylinders, underfloor heating, bathroom fits. All plumbing and heating work covered.',
+    href: '/services#plumbing',
+    cta: 'View services',
+  },
+  {
+    icon: 'bolt',
+    title: 'Emergency Call-Out',
+    desc: 'No hot water or heating? We offer emergency call-outs across Merthyr Tydfil and surrounding areas.',
+    href: '/contact',
+    cta: 'Call now',
+  },
+  {
+    icon: 'shield-check',
+    title: 'Boiler & Home Cover',
+    desc: 'Subscription cover plan for complete peace of mind. Eligible members can get a next-day replacement boiler.',
+    href: '/cover-plan',
+    cta: 'See cover plans',
+  },
+];
+---
+
+<section class="section-pad bg-white">
+  <div class="container-lg">
+    <div class="text-center mb-10">
+      <span class="section-label">Our Services</span>
+      <h2 class="section-title">Everything for Your Boiler &amp; Heating</h2>
+      <p class="text-gray-500 mt-3 max-w-xl mx-auto">
+        Gas Safe registered, fixed-price, and available across Merthyr Tydfil and the South Wales Valleys.
+      </p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-5">
+      {services.map(s => (
+        <a href={s.href}
+           class={`card group flex flex-col gap-4 no-underline ${s.highlight ? 'ring-2 ring-brand-green' : ''}`}>
+          <div class={`w-14 h-14 rounded-xl flex items-center justify-center ${
+            s.highlight ? 'bg-brand-green/10' : 'bg-brand-navy/5'
+          }`}>
+            <Icon name={s.icon as any} class={`w-7 h-7 ${s.highlight ? 'text-brand-green' : 'text-brand-navy'}`} />
+          </div>
+          <div class="flex-1">
+            <h3 class="font-display font-bold text-base text-brand-navy mb-1 group-hover:text-brand-blue transition-colors">
+              {s.title}
+              {s.highlight && <span class="ml-2 text-xs text-brand-green font-bold uppercase tracking-wide">Popular</span>}
+            </h3>
+            <p class="text-gray-500 text-sm leading-relaxed">{s.desc}</p>
+          </div>
+          <span class="text-brand-green font-bold text-sm flex items-center gap-1">
+            {s.cta}
+            <Icon name="arrow-right" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+          </span>
+        </a>
+      ))}
+    </div>
+
+    <!-- Air Source Heat Pump — featured service -->
+    <a href="/contact"
+       class="flex flex-col sm:flex-row items-center gap-5 bg-gradient-to-r from-brand-navy to-brand-navy-deep rounded-2xl p-6 border border-brand-navy/20 hover:shadow-lg transition-shadow group no-underline">
+      <div class="w-16 h-16 rounded-2xl bg-brand-green/15 flex items-center justify-center shrink-0">
+        <Icon name="leaf" class="w-8 h-8 text-brand-green" />
+      </div>
+      <div class="flex-1 text-center sm:text-left">
+        <div class="flex items-center justify-center sm:justify-start gap-2 mb-1">
+          <h3 class="font-display font-bold text-white text-base">Air Source Heat Pumps</h3>
+          <span class="text-[10px] font-black uppercase tracking-wide text-brand-green bg-brand-green/15 px-2 py-0.5 rounded-full">Eco</span>
+        </div>
+        <p class="text-white/60 text-sm leading-relaxed">
+          Vaillant arotherm plus installations. Cut your energy bills and carbon footprint with a modern heat pump system.
+          Full supply, installation, and commissioning.
+        </p>
+      </div>
+      <span class="shrink-0 inline-flex items-center gap-2 bg-brand-green text-white font-bold px-5 py-3 rounded-xl text-sm hover:bg-green-500 transition-colors">
+        Ask About Heat Pumps
+        <Icon name="arrow-right" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+      </span>
+    </a>
+  </div>
+</section>

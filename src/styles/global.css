@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-blue:        #1A56C4;
+  --brand-blue-bright: #2F9FE8;
+  --brand-cyan:        #00BFFF;
+  --brand-navy:        #04397A;
+  --brand-navy-deep:   #052B5E;
+  --brand-green:       #5FBF2E;
+  --brand-green-bright:#7FE000;
+  --ink:               #0E1726;
+}
+
+@layer base {
+  html  { scroll-behavior: smooth; }
+  body  { @apply font-sans text-ink antialiased; }
+  h1, h2, h3, h4, h5, h6 { @apply font-display; }
+  *:focus-visible { @apply outline-2 outline-offset-2 outline-brand-green; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-brand-green text-white font-bold
+           px-7 py-3.5 rounded-xl text-base
+           hover:bg-green-600 active:scale-95
+           focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-2
+           transition-all duration-150 whitespace-nowrap shadow-lg shadow-brand-green/30;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 border-2 border-white text-white font-bold
+           px-7 py-3.5 rounded-xl text-base
+           hover:bg-white hover:text-brand-navy active:scale-95
+           focus-visible:ring-2 focus-visible:ring-white
+           transition-all duration-150 whitespace-nowrap;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 border-2 border-brand-green text-brand-green font-bold
+           px-7 py-3.5 rounded-xl text-base
+           hover:bg-brand-green hover:text-white active:scale-95
+           transition-all duration-150 whitespace-nowrap;
+  }
+  .section-pad { @apply py-16 md:py-24; }
+  .container-md { @apply max-w-5xl mx-auto px-4 sm:px-6 lg:px-8; }
+  .container-lg { @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8; }
+  .section-label {
+    @apply inline-block text-brand-green font-bold text-sm uppercase tracking-widest mb-3;
+  }
+  .section-title {
+    @apply font-display font-bold text-3xl md:text-4xl text-brand-navy leading-tight;
+  }
+  .card {
+    @apply bg-white rounded-2xl shadow-sm border border-gray-100 p-6 hover:shadow-md transition-shadow;
+  }
+  /* Quote funnel option button */
+  .option-btn {
+    @apply flex flex-col items-center justify-center gap-2 p-4 rounded-xl border-2 border-gray-200
+           bg-white text-ink font-semibold text-sm text-center cursor-pointer
+           hover:border-brand-green hover:bg-brand-green/5
+           transition-all duration-150 select-none;
+  }
+  .option-btn.selected {
+    @apply border-brand-green bg-brand-green/10 text-brand-navy;
+  }
+}
+
+/* Scroll padding so anchor links clear the sticky header */
+html { scroll-padding-top: 80px; }
+
+/* Prevent layout shift from sticky mobile bar */
+@media (max-width: 767px) {
+  body { padding-bottom: 72px; }
+}

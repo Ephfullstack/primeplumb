@@ -1,0 +1,61 @@
+---
+import Icon from './Icon.astro';
+
+const commitments = [
+  {
+    icon: 'pound',
+    title: 'Fixed-Price. Always.',
+    desc: 'The price we quote is the price you pay. Not a penny more, ever. No day-of surprises, no "while we\'re here" extras.',
+  },
+  {
+    icon: 'home',
+    title: 'We Leave No Mess.',
+    desc: 'We protect your floors and furniture before we start, and leave your home exactly as we found it, cleaner if anything.',
+  },
+  {
+    icon: 'clock',
+    title: '2-Hour Response.',
+    desc: 'Every enquiry gets a response within 2 hours during working hours. No chasing, no waiting by the phone.',
+  },
+  {
+    icon: 'shield-check',
+    title: 'Gas Safe Certified.',
+    desc: 'Every installation is registered with Gas Safe and you receive a full certificate. Legally compliant, no exceptions.',
+  },
+];
+---
+
+<section class="section-pad bg-[#F4F7FB]">
+  <div class="container-lg">
+    <div class="grid lg:grid-cols-[1fr_1fr] gap-12 items-center">
+
+      <!-- Copy -->
+      <div>
+        <span class="section-label">Our Promise</span>
+        <h2 class="section-title mb-4">
+          The PrimePlumb<br>Commitment
+        </h2>
+        <p class="text-gray-500 text-base leading-relaxed mb-6">
+          We built PrimePlumb on one idea: give South Wales homeowners the service
+          they actually deserve. That means four non-negotiable standards on every single job.
+        </p>
+        <a href="#quote" class="btn-primary">
+          Book With Confidence →
+        </a>
+      </div>
+
+      <!-- Commitment cards -->
+      <div class="grid sm:grid-cols-2 gap-4">
+        {commitments.map(c => (
+          <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
+            <div class="w-11 h-11 rounded-xl bg-brand-green/10 flex items-center justify-center mb-3">
+              <Icon name={c.icon as any} class="w-6 h-6 text-brand-green" />
+            </div>
+            <h3 class="font-display font-bold text-brand-navy text-sm mb-1.5">{c.title}</h3>
+            <p class="text-gray-500 text-xs leading-relaxed">{c.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

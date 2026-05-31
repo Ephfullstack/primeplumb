@@ -1,0 +1,117 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import StickyMobileCallBar from '../components/StickyMobileCallBar.astro';
+import Hero from '../components/Hero.astro';
+import OfferStack from '../components/OfferStack.astro';
+import WhyChooseUs from '../components/WhyChooseUs.astro';
+import Portfolio from '../components/Portfolio.astro';
+import ServicesGrid from '../components/ServicesGrid.astro';
+import BrandsRow from '../components/BrandsRow.astro';
+import CoverPlan from '../components/CoverPlan.astro';
+import Reviews from '../components/Reviews.astro';
+import EngineerProfile from '../components/EngineerProfile.astro';
+import Guarantee from '../components/Guarantee.astro';
+import AreasCovered from '../components/AreasCovered.astro';
+import FAQ from '../components/FAQ.astro';
+import FinalCTA from '../components/FinalCTA.astro';
+import Footer from '../components/Footer.astro';
+import QuoteFunnel from '../components/QuoteFunnel';
+import CookieBanner from '../components/CookieBanner';
+import { SITE } from '../data/site';
+---
+
+<Layout
+  title="New Boiler Installation Merthyr Tydfil | Gas Safe Engineers | PrimePlumb"
+  description="South Wales' trusted boiler and heating engineers. Fixed-price next-day installation, Gas Safe registered. Free smart thermostat, first-year service & magnetic filter. Call 07508 767023."
+>
+  <Header />
+
+  <main>
+    <!-- 1. Hero — full-screen with built-in stats strip -->
+    <Hero />
+
+    <!-- 2. Free extras — £300+ included, no strings -->
+    <OfferStack />
+
+    <!-- 3. Quote funnel — conversion centrepiece -->
+    <section id="quote" class="section-pad relative overflow-hidden"
+             style="background: linear-gradient(135deg, #052B5E 0%, #04397A 50%, #052B5E 100%);">
+      <!-- Subtle pattern -->
+      <div class="absolute inset-0 opacity-5"
+           style="background-image: radial-gradient(circle at 25% 25%, #7FE000 0%, transparent 50%), radial-gradient(circle at 75% 75%, #2F9FE8 0%, transparent 50%);"></div>
+
+      <div class="relative z-10 container-md">
+        <div class="text-center mb-10">
+          <span class="inline-block text-brand-green font-bold text-xs uppercase tracking-widest mb-3">Quick &amp; Easy</span>
+          <h2 class="font-display font-black text-white leading-tight mb-3"
+              style="font-size: clamp(1.75rem, 4vw, 2.75rem);">
+            Fixed Price in 60 Seconds.<br>
+            <span style="color:#7FE000;">Nathan Calls You Back.</span>
+          </h2>
+          <p class="text-white/50 text-sm max-w-md mx-auto">
+            No obligation. No cold calls. Just a straight answer and a fixed price.
+          </p>
+        </div>
+
+        <div class="max-w-lg mx-auto">
+          <!-- Quote form card -->
+          <div class="bg-white/[0.06] backdrop-blur-sm border border-white/10 rounded-2xl p-6 md:p-8
+                      shadow-2xl shadow-black/20">
+            <QuoteFunnel client:load />
+            <noscript>
+              <p class="text-white/70 text-sm text-center py-4">
+                Call <a href={SITE.phoneLink} class="text-brand-green-bright font-bold">{SITE.phone}</a>
+                or email <a href={`mailto:${SITE.email}`} class="text-brand-green-bright font-bold">{SITE.email}</a>
+              </p>
+            </noscript>
+          </div>
+
+          <!-- Below-form trust signals -->
+          <div class="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2 text-white/40 text-xs">
+            <span>🔒 Your details are never shared</span>
+            <span>📞 2-hour response guarantee</span>
+            <span>💷 No obligation</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Why choose PrimePlumb -->
+    <WhyChooseUs />
+
+    <!-- 5. Recent work gallery -->
+    <Portfolio />
+
+    <!-- 6. Services overview -->
+    <ServicesGrid />
+
+    <!-- 7. Boiler brands -->
+    <BrandsRow />
+
+    <!-- 8. Cover plan -->
+    <CoverPlan />
+
+    <!-- 9. Reviews / social proof -->
+    <Reviews />
+
+    <!-- 10. Nathan — engineer profile -->
+    <EngineerProfile />
+
+    <!-- 11. The PrimePlumb Commitment / Guarantee -->
+    <Guarantee />
+
+    <!-- 12. Areas we cover -->
+    <AreasCovered />
+
+    <!-- 13. FAQ -->
+    <FAQ />
+
+    <!-- 14. Final conversion CTA -->
+    <FinalCTA />
+  </main>
+
+  <Footer />
+  <StickyMobileCallBar />
+  <CookieBanner client:load />
+</Layout>

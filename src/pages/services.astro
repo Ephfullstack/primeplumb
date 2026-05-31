@@ -1,0 +1,131 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import StickyMobileCallBar from '../components/StickyMobileCallBar.astro';
+import FinalCTA from '../components/FinalCTA.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../data/site';
+
+const services = [
+  {
+    id: 'repair',
+    icon: 'wrench',
+    title: 'Boiler Repair',
+    desc: 'Boiler broken down? We diagnose and repair all major brands. Same-day and next-day appointments available across Merthyr Tydfil.',
+    bullets: [
+      'Fast diagnosis of faults and error codes',
+      'All major brands serviced',
+      'Same/next-day availability',
+      'Fixed-price repairs where possible',
+    ],
+  },
+  {
+    id: 'service',
+    icon: 'cog',
+    title: 'Annual Boiler Service',
+    desc: 'An annual Gas Safe service keeps your boiler running efficiently, validates your manufacturer warranty, and spots problems before they become expensive.',
+    bullets: [
+      'Full Gas Safe certificate issued',
+      'Efficiency and safety checks',
+      'Manufacturer warranty compliance',
+      'Written service report',
+    ],
+  },
+  {
+    id: 'plumbing',
+    icon: 'droplet',
+    title: 'Plumbing & Heating',
+    desc: 'Leaks, blocked drains, radiators, thermostatic valves, underfloor heating, bathroom installations, cylinder replacements. We cover all domestic plumbing and heating work.',
+    bullets: [
+      'Leak detection and repair',
+      'Radiator installation and balancing',
+      'TRV replacement and upgrades',
+      'Bathroom and kitchen plumbing',
+      'Cylinder and unvented hot water systems',
+    ],
+  },
+  {
+    id: 'emergency',
+    icon: 'bolt',
+    title: 'Emergency Call-Out',
+    desc: 'No heat or hot water is an emergency, especially in winter. We offer fast emergency call-outs across Merthyr Tydfil and surrounding areas.',
+    bullets: [
+      'Priority response for emergencies',
+      'No hot water or heating covered',
+      'Gas leak investigations',
+      'Carbon monoxide safety checks',
+    ],
+  },
+  {
+    id: 'heat-pumps',
+    icon: 'leaf',
+    title: 'Air Source Heat Pumps',
+    desc: 'Vaillant arotherm plus air source heat pump installations. Cut your energy bills and carbon footprint with a modern renewable heating system. Full supply, installation, and commissioning.',
+    bullets: [
+      'Vaillant arotherm plus specialist',
+      'Full external and internal installation',
+      'System design and heat loss calculations',
+      'MCS accreditation pathway guidance',
+      'Eligible for BUS government grant funding',
+      'Annual heat pump servicing available',
+    ],
+  },
+];
+---
+
+<Layout
+  title="Plumbing & Heating Services Merthyr Tydfil | Boiler Repair & Service | PrimePlumb"
+  description="Gas Safe plumbing and heating services in Merthyr Tydfil. Boiler repairs, annual services, emergency call-outs, radiator work, and full plumbing. Call 07508 767023."
+>
+  <Header />
+
+  <main>
+    <section class="bg-brand-navy-deep text-white section-pad">
+      <div class="container-lg max-w-2xl">
+        <span class="section-label !text-brand-green-bright">All Services</span>
+        <h1 class="font-display font-black text-4xl md:text-5xl text-white leading-tight mb-4">
+          Plumbing &amp; Heating Services
+        </h1>
+        <p class="text-white/70 text-lg">
+          Gas Safe registered plumbing and heating across Merthyr Tydfil and the South Wales Valleys.
+          Fixed prices, no call-out surprises.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-pad bg-white">
+      <div class="container-lg">
+        <div class="space-y-12">
+          {services.map(s => (
+            <div id={s.id} class="grid md:grid-cols-2 gap-8 items-start pb-12 border-b border-gray-100 last:border-0 last:pb-0">
+              <div>
+                <div class="mb-3">
+                  <Icon name={s.icon} class="w-10 h-10 text-brand-green" />
+                </div>
+                <h2 class="section-title mb-3">{s.title}</h2>
+                <p class="text-gray-600 leading-relaxed mb-5">{s.desc}</p>
+                <a href={`tel:${SITE.phoneLink}`} class="btn-primary !py-2.5 !px-5 !text-sm">
+                  Book a {s.title.split(' ')[0]}
+                </a>
+              </div>
+              <ul class="card space-y-3">
+                {s.bullets.map(b => (
+                  <li class="flex items-start gap-3 text-sm text-gray-700">
+                    <Icon name="check" class="w-5 h-5 text-brand-green shrink-0 mt-0.5" />
+                    {b}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <FinalCTA />
+  </main>
+
+  <Footer />
+  <StickyMobileCallBar />
+</Layout>

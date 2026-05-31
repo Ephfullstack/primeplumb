@@ -1,0 +1,62 @@
+---
+import { SITE } from '../data/site';
+import Icon from './Icon.astro';
+
+const faqs = [
+  {
+    q: 'Can you really install a new boiler the next day?',
+    a: 'In many cases, yes. For standard combi boiler swaps in the Merthyr Tydfil area, we can often schedule a next-day installation. Call us on ' + SITE.phone + ' to confirm availability; emergency replacements are always prioritised.',
+  },
+  {
+    q: 'What\'s included free with every boiler installation?',
+    a: 'Every installation includes: (1) a free first-year boiler service, (2) a free smart thermostat, and (3) a free magnetic filter. These come standard with no strings attached.',
+  },
+  {
+    q: 'Are you Gas Safe registered?',
+    a: `Yes. Nathan Davies is a Gas Safe registered engineer. You can verify this at the Gas Safe Register website (gassaferegister.co.uk). It is illegal to carry out gas work without Gas Safe registration. Never hire an unregistered engineer.`,
+  },
+  {
+    q: 'How long does a boiler installation take?',
+    a: 'A like-for-like combi boiler swap typically takes one day. Conversions (e.g. from regular to combi) may take a day and a half to two days depending on the property. We\'ll give you a clear timeframe with your quote.',
+  },
+  {
+    q: 'What is the Boiler & Home Cover Plan?',
+    a: 'Our cover plan is an annual subscription that includes your boiler service, priority call-outs, and parts and labour for breakdowns. Eligible plan members whose boiler is beyond economic repair can receive a next-day replacement boiler at no extra cost, subject to plan terms and conditions.',
+  },
+  {
+    q: 'Which boiler brands do you install?',
+    a: 'We install all major brands including Worcester Bosch, Vaillant, Ideal, Baxi, and more. We\'ll recommend the best option for your home and budget. All new boilers are A-rated for energy efficiency.',
+  },
+  {
+    q: 'What areas do you cover?',
+    a: 'We\'re based in Merthyr Tydfil and cover the surrounding South Wales Valleys, including Dowlais, Aberdare, Tredegar, Troedyrhiw, Aberfan, Mountain Ash, Pontypridd and many more. Call us if you\'re unsure; we cover a wide radius.',
+  },
+  {
+    q: 'How do I get a quote?',
+    a: 'Use the "Get My Fixed Quote" form on this page, call us on ' + SITE.phone + ', or email ' + SITE.email + '. We aim to respond to all enquiries within 2 hours during working hours.',
+  },
+];
+---
+
+<section class="section-pad bg-white">
+  <div class="container-md">
+    <div class="text-center mb-10">
+      <span class="section-label">FAQ</span>
+      <h2 class="section-title">Common Questions</h2>
+    </div>
+
+    <div class="space-y-3">
+      {faqs.map((faq, i) => (
+        <details class="group bg-[#F4F7FB] rounded-xl overflow-hidden border border-gray-200 hover:border-brand-blue/30 transition-colors">
+          <summary class="flex items-center justify-between gap-4 px-6 py-4 cursor-pointer list-none font-semibold text-brand-navy text-sm md:text-base select-none">
+            {faq.q}
+            <Icon name="chevron-down" class="w-5 h-5 text-brand-blue shrink-0 transition-transform group-open:rotate-180" />
+          </summary>
+          <div class="px-6 pb-5 text-gray-600 text-sm leading-relaxed border-t border-gray-200 pt-4">
+            {faq.a}
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

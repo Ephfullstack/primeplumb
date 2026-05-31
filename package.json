@@ -1,0 +1,28 @@
+{
+  "name": "primeplumb",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "PrimePlumb — Plumbing & Heating Merthyr Tydfil",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/react": "^3.6.0",
+    "@astrojs/sitemap": "^3.2.0",
+    "@astrojs/tailwind": "^5.1.0",
+    "@iconify-json/lucide": "^1.2.111",
+    "astro": "^4.16.0",
+    "astro-icon": "^1.1.5",
+    "lucide-react": "^1.17.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwindcss": "^3.4.14"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "typescript": "^5.5.0"
+  }
+}

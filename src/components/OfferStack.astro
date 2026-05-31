@@ -1,0 +1,94 @@
+---
+import Icon from './Icon.astro';
+
+const offers = [
+  {
+    icon: 'wrench',
+    iconColor: 'text-blue-500',
+    value: '£100',
+    title: 'Free First-Year Service',
+    desc: 'A full Gas Safe annual service in year one. Keeps your warranty intact and your boiler efficient from day one.',
+    color: 'bg-blue-50 border-blue-100',
+    iconBg: 'bg-blue-100',
+  },
+  {
+    icon: 'sparkles',
+    iconColor: 'text-brand-green',
+    value: '£120',
+    title: 'Free Smart Thermostat',
+    desc: 'Control your heating from anywhere on your phone. Homeowners typically save £150/yr; it pays for itself in weeks.',
+    color: 'bg-brand-green/5 border-brand-green/20',
+    iconBg: 'bg-brand-green/10',
+    highlight: true,
+  },
+  {
+    icon: 'cog',
+    iconColor: 'text-purple-500',
+    value: '£80',
+    title: 'Free Magnetic Filter',
+    desc: 'Captures black sludge and metal debris before it damages your new boiler, extending its life by years.',
+    color: 'bg-purple-50 border-purple-100',
+    iconBg: 'bg-purple-100',
+  },
+];
+---
+
+<section class="section-pad bg-white">
+  <div class="container-lg">
+
+    <!-- Section header -->
+    <div class="text-center mb-12">
+      <span class="section-label">What's Included</span>
+      <h2 class="section-title mb-3">
+        Every Installation Comes With<br>
+        <span style="color:#5FBF2E;">£300+ in Free Extras</span>
+      </h2>
+      <p class="text-gray-500 max-w-lg mx-auto">
+        Not upsells, not add-ons. These three extras are standard on every boiler we install.
+        No small print.
+      </p>
+    </div>
+
+    <!-- Cards -->
+    <div class="grid sm:grid-cols-3 gap-5 mb-10">
+      {offers.map(o => (
+        <div class={`relative rounded-2xl border-2 p-6 ${o.color} ${o.highlight ? 'ring-2 ring-brand-green shadow-lg shadow-brand-green/10' : ''}`}>
+          {o.highlight && (
+            <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-brand-green text-white text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full whitespace-nowrap">
+              Most Popular
+            </div>
+          )}
+          <div class="flex items-start justify-between mb-4">
+            <div class={`w-12 h-12 rounded-xl flex items-center justify-center ${o.iconBg}`}>
+              <Icon name={o.icon as any} class={`w-6 h-6 ${o.iconColor}`} />
+            </div>
+            <span class="font-display font-black text-2xl text-brand-navy">{o.value}</span>
+          </div>
+          <h3 class="font-display font-bold text-base text-brand-navy mb-2 flex items-center gap-1.5">
+            <Icon name="check" class="w-4 h-4 text-brand-green shrink-0" />{o.title}
+          </h3>
+          <p class="text-gray-600 text-sm leading-relaxed">{o.desc}</p>
+        </div>
+      ))}
+    </div>
+
+    <!-- Combined value banner + urgency -->
+    <div class="bg-brand-navy rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-5">
+      <div>
+        <p class="text-white/50 text-xs font-semibold uppercase tracking-widest mb-1">Combined value</p>
+        <p class="font-display font-black text-3xl md:text-4xl text-white">
+          £300+ <span class="text-white/40 text-xl font-normal">included free</span>
+        </p>
+        <p class="text-brand-green-bright text-sm font-semibold mt-1 flex items-center gap-1.5">
+          <Icon name="bolt" class="w-4 h-4 shrink-0" /> Emergency replacements available next-day
+        </p>
+      </div>
+      <a href="#quote"
+         class="shrink-0 inline-flex items-center gap-2 bg-brand-green text-white font-bold
+                px-8 py-4 rounded-xl text-base hover:bg-green-500 transition-colors shadow-lg shadow-brand-green/25">
+        Claim Your Free Extras
+        <Icon name="arrow-right" class="w-4 h-4" />
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,106 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import StickyMobileCallBar from '../components/StickyMobileCallBar.astro';
+import FinalCTA from '../components/FinalCTA.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../data/site';
+
+// ⚠️  Replace placeholder pricing and T&Cs with confirmed details before launch
+const planFeatures = [
+  { feature: 'Annual boiler service',             included: true  },
+  { feature: 'Priority call-out response',        included: true  },
+  { feature: 'Parts & labour for breakdowns',     included: true  },
+  { feature: 'Central heating system cover',      included: true  },
+  { feature: 'No excess on call-outs',            included: true  },
+  { feature: 'Next-day free boiler replacement*', included: true  },
+];
+---
+
+<Layout
+  title="Boiler & Home Cover Plan Merthyr Tydfil | PrimePlumb"
+  description="PrimePlumb boiler and home cover plan. Annual service included, breakdown cover, and eligible members get a next-day replacement boiler. Merthyr Tydfil & South Wales."
+>
+  <Header />
+
+  <main>
+    <!-- Hero -->
+    <section class="bg-brand-navy-deep text-white section-pad">
+      <div class="container-lg">
+        <div class="max-w-2xl">
+          <span class="section-label !text-brand-green-bright">Cover Plan</span>
+          <h1 class="font-display font-black text-4xl md:text-5xl leading-tight mb-4">
+            Complete Peace of Mind.<br>
+            <span class="text-brand-green-bright">Next-Day Replacement.</span>
+          </h1>
+          <p class="text-white/70 text-lg mb-6">
+            One annual subscription covers your boiler service, breakdowns, parts and labour.
+            Eligible members get a brand-new boiler the next day if theirs can't be repaired.*
+          </p>
+          <a href={SITE.phoneLink} class="btn-primary">
+            Call to Join: {SITE.phone}
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Plan details -->
+    <section class="section-pad bg-white">
+      <div class="container-md">
+        <div class="text-center mb-10">
+          <span class="section-label">What's Covered</span>
+          <h2 class="section-title">Everything in the Plan</h2>
+        </div>
+
+        <!-- Feature list -->
+        <div class="card mb-10">
+          <ul class="space-y-4">
+            {planFeatures.map(f => (
+              <li class="flex items-center gap-4 py-2 border-b border-gray-100 last:border-0">
+                <div class={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 ${f.included ? 'bg-brand-green/10' : 'bg-red-50'}`}>
+                  {f.included
+                    ? <Icon name="check" class="w-4 h-4 text-brand-green" />
+                    : <Icon name="x" class="w-4 h-4 text-red-400" />
+                  }
+                </div>
+                <span class="font-semibold text-brand-navy text-sm">{f.feature}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Pricing placeholder -->
+        <div class="bg-[#F4F7FB] border-2 border-dashed border-gray-300 rounded-2xl p-8 text-center mb-10">
+          <h3 class="font-display font-bold text-xl text-brand-navy mb-2">Pricing</h3>
+          <!-- ⚠️  Replace with confirmed pricing tiers before launch -->
+          <p class="text-gray-500 text-sm max-w-md mx-auto mb-4">
+            Cover plan pricing is tailored to your boiler type, age, and property.
+            Call Nathan for a personalised quote.
+          </p>
+          <a href={SITE.phoneLink} class="btn-primary">
+            Call {SITE.phone} for Pricing
+          </a>
+        </div>
+
+        <!-- T&Cs anchor -->
+        <div id="terms" class="bg-yellow-50 border border-yellow-200 rounded-xl p-5 text-sm text-yellow-900">
+          <strong>Terms & Conditions (summary):</strong>
+          <!-- ⚠️  Replace with actual T&Cs before launch -->
+          <p class="mt-2 leading-relaxed">
+            Cover plan subject to terms and conditions. Next-day boiler replacement is subject to:
+            plan eligibility, boiler age, property access, and availability of equivalent boiler.
+            Full terms provided on joining. Cover plan does not cover damage caused by improper use,
+            scale build-up in hard-water areas without a filter, or pre-existing faults at time of joining.
+            <strong>Full T&Cs available on request.</strong>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <FinalCTA />
+  </main>
+
+  <Footer />
+  <StickyMobileCallBar />
+</Layout>

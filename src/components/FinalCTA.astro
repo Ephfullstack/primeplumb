@@ -1,0 +1,66 @@
+---
+import { SITE } from '../data/site';
+import Icon from './Icon.astro';
+---
+
+<section class="relative py-20 md:py-28 overflow-hidden">
+  <!-- Background: dark brand navy with decorative circles -->
+  <div class="absolute inset-0 bg-brand-navy-deep">
+    <div class="absolute top-0 right-0 w-[600px] h-[600px] rounded-full opacity-[0.07]"
+         style="background: radial-gradient(circle, #7FE000 0%, transparent 70%); transform: translate(30%, -30%);"></div>
+    <div class="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full opacity-[0.07]"
+         style="background: radial-gradient(circle, #2F9FE8 0%, transparent 70%); transform: translate(-30%, 30%);"></div>
+  </div>
+
+  <div class="relative z-10 container-md text-center">
+    <!-- Pre-headline -->
+    <div class="inline-flex items-center gap-2 bg-brand-green/20 border border-brand-green/30 text-brand-green-bright
+                text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full mb-6">
+      <span class="w-1.5 h-1.5 rounded-full bg-brand-green animate-pulse"></span>
+      Next-day installation available
+    </div>
+
+    <h2 class="font-display font-black text-white leading-tight mb-5"
+        style="font-size: clamp(2rem, 5vw, 3.5rem);">
+      Your Home Deserves<br>
+      to Be <em class="not-italic" style="color:#7FE000;">Warm</em> This Winter.
+    </h2>
+
+    <p class="text-white/60 text-lg mb-8 max-w-lg mx-auto leading-relaxed">
+      Fixed price guaranteed. Free smart thermostat, service &amp; filter included.
+      Gas Safe certified. Call or quote online. We respond within 2 hours.
+    </p>
+
+    <div class="flex flex-wrap justify-center gap-4 mb-8">
+      <a href="#quote"
+         class="group inline-flex items-center gap-2.5 bg-brand-green text-white font-bold
+                px-10 py-5 rounded-xl text-lg
+                hover:bg-green-500 active:scale-[0.98]
+                shadow-2xl shadow-brand-green/30 transition-all duration-150">
+        Get My Fixed Quote
+        <svg class="w-5 h-5 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
+        </svg>
+      </a>
+      <a href={SITE.phoneLink}
+         onclick="typeof gtag!=='undefined'&&gtag('event','click',{event_category:'contact',event_label:'final-cta-call'})"
+         class="inline-flex items-center gap-2.5 border-2 border-white/30 text-white font-bold
+                px-10 py-5 rounded-xl text-lg
+                hover:bg-white hover:text-brand-navy active:scale-[0.98]
+                transition-all duration-150">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+          <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+        </svg>
+        {SITE.phone}
+      </a>
+    </div>
+
+    <!-- Trust micro-bar -->
+    <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-white/40 text-xs font-semibold">
+      <span class="flex items-center gap-1.5"><Icon name="shield-check" class="w-3.5 h-3.5 shrink-0" /> Gas Safe Registered</span>
+      <span class="flex items-center gap-1.5"><Icon name="pin" class="w-3.5 h-3.5 shrink-0" /> Merthyr Tydfil Based</span>
+      <span class="flex items-center gap-1.5"><Icon name="pound" class="w-3.5 h-3.5 shrink-0" /> Fixed Price, No Surprises</span>
+      <span class="flex items-center gap-1.5"><Icon name="bolt" class="w-3.5 h-3.5 shrink-0" /> 2-Hour Response</span>
+    </div>
+  </div>
+</section>

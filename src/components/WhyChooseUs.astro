@@ -1,0 +1,84 @@
+---
+import { SITE } from '../data/site';
+import Icon from './Icon.astro';
+
+const reasons = [
+  {
+    icon: 'bolt',
+    title: 'Next-Day Installation',
+    desc: 'Boiler failed on a Tuesday? We can often install Wednesday morning. No waiting weeks. Your family stays warm.',
+    metric: 'Often next morning',
+  },
+  {
+    icon: 'pin',
+    title: 'Genuinely Local',
+    desc: `Nathan's based in Merthyr Tydfil. He knows these streets, these homes, and the Valleys weather. No call centres, no sub-contractors.`,
+    metric: 'Merthyr Tydfil based',
+  },
+  {
+    icon: 'shield-check',
+    title: 'Gas Safe Certified',
+    desc: 'Every installation is lodged with the Gas Safe Register. Not just good practice, it\'s the law. Verify our registration anytime at gassaferegister.co.uk.',
+    metric: 'Gas Safe',
+  },
+  {
+    icon: 'pound',
+    title: 'The Price Is the Price',
+    desc: 'Your fixed quote is final. No "while we\'re here" extras on the day, no materials surprise. What we quote is what you pay.',
+    metric: 'Zero hidden costs',
+  },
+  {
+    icon: 'gift',
+    title: '£300+ Free Every Time',
+    desc: 'Free smart thermostat, free first-year service, free magnetic filter with every installation, no exceptions. Worth over £300 on its own.',
+    metric: '£300+ included free',
+  },
+  {
+    icon: 'leaf',
+    title: 'A-Rated Boilers Only',
+    desc: 'Modern A-rated boilers can cut gas bills by 30-40% vs older models. Lower bills, smaller carbon footprint, warmer home year after year.',
+    metric: 'Up to 40% bill savings',
+  },
+];
+---
+
+<section class="section-pad bg-white">
+  <div class="container-lg">
+    <div class="grid lg:grid-cols-[380px_1fr] gap-12 items-start">
+
+      <!-- Sticky copy panel -->
+      <div class="lg:sticky lg:top-24">
+        <span class="section-label">Why Choose Us</span>
+        <h2 class="section-title mb-4 leading-tight">
+          Six Reasons South Wales Homeowners Choose PrimePlumb.
+        </h2>
+        <p class="text-gray-500 leading-relaxed mb-6">
+          We built this company on the things tradespeople rarely offer:
+          straight pricing, genuine speed, and a standard of work you'd
+          want in your own home.
+        </p>
+        <a href="#quote" class="btn-primary">
+          Get Your Fixed Quote
+        </a>
+      </div>
+
+      <!-- Reasons grid -->
+      <div class="grid sm:grid-cols-2 gap-4">
+        {reasons.map(r => (
+          <div class="group p-5 rounded-2xl border border-gray-100 bg-[#F4F7FB] hover:bg-white hover:border-brand-blue/20 hover:shadow-md transition-all duration-200">
+            <div class="flex items-start gap-3 mb-3">
+              <div class="w-10 h-10 rounded-xl bg-white border border-gray-200 flex items-center justify-center shrink-0 group-hover:border-brand-blue/30 transition-colors">
+                <Icon name={r.icon as any} class="w-5 h-5 text-brand-green" />
+              </div>
+              <div class="min-w-0">
+                <h3 class="font-display font-bold text-brand-navy text-sm leading-tight">{r.title}</h3>
+                <span class="text-brand-green text-[10px] font-bold uppercase tracking-wide">{r.metric}</span>
+              </div>
+            </div>
+            <p class="text-gray-500 text-sm leading-relaxed">{r.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

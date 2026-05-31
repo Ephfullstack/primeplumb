@@ -1,0 +1,99 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import StickyMobileCallBar from '../components/StickyMobileCallBar.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import QuoteFunnel from '../components/QuoteFunnel';
+import { SITE } from '../data/site';
+---
+
+<Layout
+  title="Get a Free Quote | Contact PrimePlumb Merthyr Tydfil"
+  description="Contact PrimePlumb for a free fixed-price quote. Call 07508 767023 or use our online form. Fast response, next-day installation available."
+>
+  <Header />
+
+  <main>
+    <section class="bg-brand-navy-deep text-white py-14">
+      <div class="container-lg">
+        <span class="section-label !text-brand-green-bright">Contact</span>
+        <h1 class="font-display font-black text-4xl md:text-5xl text-white leading-tight mb-4">
+          Get a Free Fixed Quote
+        </h1>
+        <p class="text-white/70 text-lg max-w-xl">
+          Use the form below or call Nathan directly. We aim to respond within 2 hours during working hours.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-pad bg-brand-navy">
+      <div class="container-lg grid md:grid-cols-2 gap-12">
+
+        <!-- Form -->
+        <div>
+          <h2 class="font-display font-bold text-2xl text-white mb-6">Request a Quote Online</h2>
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-6 md:p-8">
+            <QuoteFunnel client:load />
+          </div>
+        </div>
+
+        <!-- Contact details -->
+        <div>
+          <h2 class="font-display font-bold text-2xl text-white mb-6">Or Get in Touch Directly</h2>
+          <div class="space-y-5">
+            <a href={SITE.phoneLink}
+               class="flex items-center gap-4 bg-brand-green rounded-2xl px-6 py-5 hover:bg-green-600 transition-colors group"
+               onclick="typeof gtag!=='undefined'&&gtag('event','click',{event_category:'contact',event_label:'contact-page-call'})">
+              <div class="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center">
+                <Icon name="phone" class="w-6 h-6 text-white" />
+              </div>
+              <div>
+                <p class="text-white/70 text-xs font-semibold uppercase tracking-wide">Call Nathan</p>
+                <p class="text-white font-display font-bold text-xl">{SITE.phone}</p>
+              </div>
+            </a>
+
+            <a href={`mailto:${SITE.email}`}
+               class="flex items-center gap-4 bg-white/5 border border-white/10 rounded-2xl px-6 py-5 hover:bg-white/10 transition-colors">
+              <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center">
+                <Icon name="mail" class="w-6 h-6 text-white" />
+              </div>
+              <div>
+                <p class="text-white/50 text-xs font-semibold uppercase tracking-wide">Email</p>
+                <p class="text-white font-semibold">{SITE.email}</p>
+              </div>
+            </a>
+
+            <div class="flex items-start gap-4 bg-white/5 border border-white/10 rounded-2xl px-6 py-5">
+              <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
+                <Icon name="pin" class="w-6 h-6 text-white" />
+              </div>
+              <div>
+                <p class="text-white/50 text-xs font-semibold uppercase tracking-wide mb-1">Address</p>
+                <p class="text-white font-semibold text-sm leading-relaxed">{SITE.address.full}</p>
+                <p class="text-white/40 text-xs mt-1">
+                  Gas Safe Registered
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-white/5 border border-white/10 rounded-2xl px-6 py-5">
+              <p class="text-white/50 text-xs font-semibold uppercase tracking-wide mb-2">Opening Hours</p>
+              <p class="text-white text-sm">{SITE.hours.weekdays}</p>
+              <p class="text-white text-sm">{SITE.hours.saturday}</p>
+              <p class="text-white text-sm">{SITE.hours.sunday}</p>
+              <p class="text-brand-green-bright text-xs font-bold mt-2 flex items-center gap-1.5">
+                <Icon name="bolt" class="w-3.5 h-3.5 shrink-0" />
+                {SITE.hours.emergency}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+  <StickyMobileCallBar />
+</Layout>

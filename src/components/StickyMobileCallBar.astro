@@ -1,0 +1,21 @@
+---
+import { SITE } from '../data/site';
+import Icon from './Icon.astro';
+---
+
+<!-- Visible only on mobile (md:hidden), fixed to bottom -->
+<div class="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-brand-navy-deep border-t border-white/10 shadow-xl">
+  <div class="flex items-stretch h-[60px]">
+    <a href={SITE.phoneLink}
+       class="flex-1 flex items-center justify-center gap-2 bg-brand-navy text-white font-bold text-sm border-r border-white/10 hover:bg-white/10 active:bg-white/20 transition-colors"
+       onclick="typeof gtag!=='undefined'&&gtag('event','click',{event_category:'contact',event_label:'sticky-bar-call'})">
+      <Icon name="phone" class="w-5 h-5 text-brand-green-bright" />
+      Call Now
+    </a>
+    <a href="#quote"
+       class="flex-1 flex items-center justify-center gap-2 bg-brand-green text-white font-bold text-sm hover:bg-green-600 active:bg-green-700 transition-colors">
+      <Icon name="clipboard" class="w-5 h-5" />
+      Get Quote
+    </a>
+  </div>
+</div>

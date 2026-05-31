@@ -1,0 +1,120 @@
+---
+import { SITE } from '../data/site';
+import Icon from './Icon.astro';
+
+const year = new Date().getFullYear();
+
+const navLinks = [
+  { href: '/',            label: 'Home' },
+  { href: '/new-boilers', label: 'New Boiler Installation' },
+  { href: '/services',    label: 'Services' },
+  { href: '/cover-plan',  label: 'Cover Plan' },
+  { href: '/about',       label: 'About Nathan' },
+  { href: '/contact',     label: 'Get a Quote' },
+  { href: '/privacy',     label: 'Privacy Policy' },
+];
+---
+
+<footer class="bg-brand-navy-deep text-white">
+  <div class="container-lg py-14">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-10">
+
+      <!-- Brand -->
+      <div class="lg:col-span-2">
+        <div class="flex items-center gap-2 mb-4">
+          <img src="/images/logo.jpg" alt="PrimePlumb" width="40" height="40"
+               class="w-10 h-10 rounded-lg object-cover"
+               onerror="this.style.display='none'" />
+          <span class="font-display font-bold text-xl">
+            Prime<span class="text-brand-green-bright">Plumb</span>
+          </span>
+        </div>
+        <p class="text-white/60 text-sm leading-relaxed mb-4 max-w-xs">
+          Gas Safe registered plumbing and heating engineers based in Merthyr Tydfil.
+          New boiler installations, repairs, and cover plans across South Wales.
+        </p>
+        <p class="font-display font-bold text-brand-green-bright text-lg mb-4">
+          {SITE.tagline}
+        </p>
+        <!-- Social links -->
+        <div class="flex gap-3">
+          <a href={SITE.facebook} target="_blank" rel="noopener"
+             class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors"
+             aria-label="PrimePlumb on Facebook">
+            <!-- Facebook brand icon — not in Lucide -->
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+            </svg>
+          </a>
+          <a href={SITE.instagram} target="_blank" rel="noopener"
+             class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors"
+             aria-label="PrimePlumb on Instagram">
+            <!-- Instagram brand icon — not in Lucide -->
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <div>
+        <h3 class="font-bold text-sm uppercase tracking-widest text-white/40 mb-4">Quick Links</h3>
+        <ul class="space-y-2">
+          {navLinks.map(l => (
+            <li>
+              <a href={l.href} class="text-white/70 hover:text-white text-sm transition-colors">
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Contact / NAP -->
+      <div>
+        <h3 class="font-bold text-sm uppercase tracking-widest text-white/40 mb-4">Contact</h3>
+        <ul class="space-y-3 text-sm">
+          <li>
+            <a href={SITE.phoneLink}
+               class="flex items-start gap-2 text-white/70 hover:text-brand-green-bright transition-colors font-semibold"
+               onclick="typeof gtag!=='undefined'&&gtag('event','click',{event_category:'contact',event_label:'footer-phone'})">
+              <Icon name="phone" class="w-4 h-4 mt-0.5 shrink-0" />
+              {SITE.phone}
+            </a>
+          </li>
+          <li>
+            <a href={`mailto:${SITE.email}`} class="flex items-start gap-2 text-white/70 hover:text-white transition-colors">
+              <Icon name="mail" class="w-4 h-4 mt-0.5 shrink-0" />
+              {SITE.email}
+            </a>
+          </li>
+          <li class="flex items-start gap-2 text-white/70">
+            <Icon name="pin" class="w-4 h-4 mt-0.5 shrink-0" />
+            <span>{SITE.address.full}</span>
+          </li>
+          <li class="flex items-start gap-2 text-white/70">
+            <Icon name="clock" class="w-4 h-4 mt-0.5 shrink-0" />
+            <span>
+              {SITE.hours.weekdays}<br />
+              {SITE.hours.saturday}<br />
+              {SITE.hours.sunday}
+            </span>
+          </li>
+          <li class="flex items-center gap-2 bg-white/5 border border-white/10 rounded-lg px-3 py-2 mt-2">
+            <Icon name="shield-check" class="w-4 h-4 text-yellow-400 shrink-0" />
+            <span class="text-xs text-white/70">Gas Safe Registered</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-white/40">
+      <p>© {year} PrimePlumb. All rights reserved. | {SITE.address.city}, {SITE.address.county}</p>
+      <p>Gas Safe Registered Engineer</p>
+    </div>
+  </div>
+</footer>

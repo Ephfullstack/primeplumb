@@ -1,0 +1,87 @@
+---
+import { SITE } from '../data/site';
+import Icon from './Icon.astro';
+
+const reviews = [
+  {
+    text: "Nathan came out the same day our boiler packed in. Had it diagnosed and a new one fitted the following morning. Brilliant service, very tidy, and the price he quoted was exactly what we paid. Couldn't ask for more.",
+    author: 'Sarah T.',
+    location: 'Merthyr Tydfil',
+    service: 'Boiler Installation',
+  },
+  {
+    text: "Used PrimePlumb for our annual boiler service. Nathan was on time, professional, and actually explained what he was doing rather than just collecting the money and leaving. Will be using him every year from now on.",
+    author: 'David P.',
+    location: 'Aberdare',
+    service: 'Annual Service',
+  },
+  {
+    text: "Had a leak under the kitchen sink that two other plumbers couldn't sort properly. Nathan fixed it first time, no fuss. Genuinely nice guy and clearly knows his stuff. Highly recommend.",
+    author: 'Rhian M.',
+    location: 'Dowlais',
+    service: 'Plumbing Repair',
+  },
+];
+---
+
+<section class="section-pad bg-[#F4F7FB]">
+  <div class="container-lg">
+    <div class="text-center mb-12">
+      <span class="section-label">Reviews</span>
+      <h2 class="section-title mb-3">Trusted by South Wales Homeowners</h2>
+      <p class="text-gray-500 max-w-md mx-auto">
+        Real feedback from customers across Merthyr Tydfil and the surrounding Valleys.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-5 mb-10">
+      {reviews.map(r => (
+        <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm flex flex-col gap-4">
+          <div class="flex gap-0.5">
+            {[1,2,3,4,5].map(() => (
+              <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              </svg>
+            ))}
+          </div>
+          <p class="flex-1 text-gray-600 text-sm leading-relaxed">"{r.text}"</p>
+          <div class="flex items-center gap-3 pt-2 border-t border-gray-100">
+            <div class="w-9 h-9 rounded-full bg-brand-navy/5 flex items-center justify-center shrink-0">
+              <Icon name="user" class="w-5 h-5 text-brand-navy/40" />
+            </div>
+            <div class="min-w-0">
+              <p class="font-display font-bold text-brand-navy text-sm">{r.author}</p>
+              <p class="text-gray-400 text-xs">{r.location} &middot; {r.service}</p>
+            </div>
+            <div class="ml-auto shrink-0">
+              <span class="text-[10px] font-bold text-gray-300 uppercase tracking-wide">Google</span>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="bg-white rounded-2xl border-2 border-dashed border-gray-200 p-8 text-center">
+      <div class="flex justify-center mb-3">
+        <Icon name="star" class="w-10 h-10 text-amber-400" />
+      </div>
+      <h3 class="font-display font-bold text-brand-navy text-lg mb-2">
+        Had a great experience with PrimePlumb?
+      </h3>
+      <p class="text-gray-500 text-sm mb-5 max-w-sm mx-auto">
+        Your honest review helps other South Wales homeowners choose with confidence.
+        Takes 60 seconds on Google.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <a href="https://maps.google.com" target="_blank" rel="noopener"
+           class="btn-primary !py-2.5 !px-6 !text-sm">
+          Leave a Google Review
+        </a>
+        <a href={SITE.facebook} target="_blank" rel="noopener"
+           class="btn-outline !py-2.5 !px-6 !text-sm">
+          Review on Facebook
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

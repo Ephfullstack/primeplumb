@@ -1,0 +1,108 @@
+---
+import { SITE } from '../data/site';
+import Icon from './Icon.astro';
+
+const badges = [
+  { icon: 'shield-check',   label: 'Gas Safe Registered' },
+  { icon: 'pin',            label: 'Merthyr Tydfil Based' },
+  { icon: 'pound',          label: 'Fixed-Price Guarantee' },
+  { icon: 'flame',          label: 'All Major Boiler Brands' },
+];
+---
+
+<section class="section-pad bg-white overflow-hidden">
+  <div class="container-lg">
+    <div class="grid md:grid-cols-[380px_1fr] gap-12 items-center">
+
+      <!-- Identity card — professional monogram in lieu of photo -->
+      <div class="relative mx-auto md:mx-0 max-w-sm w-full">
+        <div class="rounded-2xl overflow-hidden aspect-[3/4] bg-brand-navy-deep relative flex flex-col items-center justify-center">
+
+          <!-- Decorative background circles -->
+          <div class="absolute inset-0 pointer-events-none">
+            <div class="absolute -top-16 -right-16 w-64 h-64 rounded-full"
+                 style="background:radial-gradient(circle,rgba(95,191,46,0.12) 0%,transparent 70%);"></div>
+            <div class="absolute -bottom-16 -left-16 w-64 h-64 rounded-full"
+                 style="background:radial-gradient(circle,rgba(47,159,232,0.10) 0%,transparent 70%);"></div>
+          </div>
+
+          <!-- Monogram -->
+          <div class="relative z-10 w-28 h-28 rounded-full bg-brand-green/15 border-2 border-brand-green/30 flex items-center justify-center mb-6">
+            <span class="font-display font-black text-4xl leading-none" style="color:#7FE000;">ND</span>
+          </div>
+
+          <!-- Name & title -->
+          <div class="relative z-10 text-center px-6">
+            <p class="text-white font-display font-bold text-xl leading-tight">Nathan Davies</p>
+            <p class="text-brand-green-bright text-sm font-semibold mt-1">Founder &amp; Lead Engineer</p>
+          </div>
+
+          <!-- Divider -->
+          <div class="relative z-10 w-16 h-px bg-white/10 my-5"></div>
+
+          <!-- Credential pills -->
+          <div class="relative z-10 flex flex-col gap-2 items-center px-6 pb-2">
+            <div class="flex items-center gap-2 bg-white/8 border border-white/10 rounded-lg px-4 py-2">
+              <Icon name="shield-check" class="w-4 h-4 text-yellow-400 shrink-0" />
+              <span class="text-white text-xs font-semibold">Gas Safe Registered</span>
+            </div>
+            <div class="flex items-center gap-2 bg-white/8 border border-white/10 rounded-lg px-4 py-2">
+              <Icon name="pin" class="w-4 h-4 text-brand-green shrink-0" />
+              <span class="text-white text-xs font-semibold">Merthyr Tydfil, South Wales</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gas Safe floating badge -->
+        <div class="absolute -bottom-4 -right-4 bg-brand-navy rounded-xl px-4 py-3 shadow-xl border border-white/10 flex items-center gap-2">
+          <Icon name="shield-check" class="w-4 h-4 text-yellow-400 shrink-0" />
+          <span class="text-white font-black text-xs">Gas Safe</span>
+          <span class="text-white/50 text-xs">Gas Safe Registered</span>
+        </div>
+      </div>
+
+      <!-- Copy -->
+      <div>
+        <span class="section-label">Meet Your Engineer</span>
+        <h2 class="section-title mb-5">
+          A Tradesman Who<br>Respects Your Home.
+        </h2>
+
+        <!-- Pull quote -->
+        <blockquote class="relative mb-6">
+          <div class="absolute -top-2 -left-2 font-display font-black text-6xl text-brand-green/20 leading-none select-none">"</div>
+          <p class="relative z-10 text-lg md:text-xl text-brand-navy font-medium leading-relaxed pl-6 italic">
+            Too many homeowners get let down by cowboys who don't show up, won't give a straight price,
+            or leave a mess. I built PrimePlumb to be the engineer I'd want in my own home.
+          </p>
+        </blockquote>
+
+        <p class="text-gray-500 leading-relaxed mb-6">
+          Nathan is a Gas Safe registered heating engineer based in Merthyr Tydfil with hands-on
+          experience across domestic boiler installations, full heating system upgrades, and emergency
+          plumbing across the South Wales Valleys. Every job is done to Gas Safe standard and left tidy.
+        </p>
+
+        <!-- Credential badges -->
+        <div class="flex flex-wrap gap-3 mb-8">
+          {badges.map(b => (
+            <div class="inline-flex items-center gap-2 bg-[#F4F7FB] border border-gray-200 px-3 py-2 rounded-lg text-xs font-semibold text-brand-navy">
+              <Icon name={b.icon} class="w-3.5 h-3.5 text-brand-green shrink-0" />
+              {b.label}
+            </div>
+          ))}
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <a href="/about" class="btn-outline">
+            Learn More About Nathan
+          </a>
+          <a href={SITE.phoneLink} class="btn-primary">
+            <Icon name="phone" class="w-4 h-4" />
+            Call Nathan
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

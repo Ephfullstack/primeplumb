@@ -1,0 +1,83 @@
+---
+import { SITE } from '../data/site';
+import Icon from './Icon.astro';
+
+// ⚠️  Confirm plan pricing, tiers, and full T&Cs before launch
+const planFeatures = [
+  'Annual boiler service included',
+  'Priority call-out: we come to you first',
+  'Parts and labour covered for breakdowns',
+  'Eligible members: next-day replacement if beyond repair*',
+  'Central heating system cover',
+  'No excess on call-outs',
+];
+---
+
+<section class="section-pad bg-brand-navy-deep text-white">
+  <div class="container-lg">
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+
+      <!-- Copy -->
+      <div>
+        <span class="section-label !text-brand-green-bright">Boiler &amp; Home Cover</span>
+        <h2 class="font-display font-black text-3xl md:text-4xl text-white leading-tight mb-4">
+          Covered for Life.<br>
+          <span class="text-brand-green-bright">Next-Day Replacement.</span>
+        </h2>
+        <p class="text-white/70 text-base mb-6 leading-relaxed">
+          Our cover plan gives you complete peace of mind all year round.
+          If your covered boiler is beyond repair, eligible plan members can receive a
+          <strong class="text-white">brand-new next-day replacement boiler at no extra cost.*</strong>
+        </p>
+
+        <ul class="space-y-3 mb-8">
+          {planFeatures.map(f => (
+            <li class="flex items-start gap-3 text-sm text-white/80">
+              <Icon name="check" class="w-5 h-5 text-brand-green shrink-0 mt-0.5" />
+              {f}
+            </li>
+          ))}
+        </ul>
+
+        <div class="flex flex-wrap gap-3">
+          <a href="/cover-plan" class="btn-primary">
+            See Cover Plans &amp; Pricing →
+          </a>
+          <a href={SITE.phoneLink} class="btn-secondary">
+            Call to Join
+          </a>
+        </div>
+
+        <p class="text-white/40 text-xs mt-4">
+          *Subject to plan terms &amp; conditions, eligibility criteria, and boiler age/condition.
+          <a href="/cover-plan#terms" class="underline hover:text-white/60">Full T&amp;Cs apply.</a>
+        </p>
+      </div>
+
+      <!-- Visual card -->
+      <div class="bg-white/5 border border-white/10 rounded-2xl p-8">
+        <div class="text-center mb-6">
+          <div class="flex justify-center mb-3">
+            <Icon name="shield-check" class="w-14 h-14 text-brand-green" />
+          </div>
+          <h3 class="font-display font-bold text-xl text-white mb-1">PrimePlumb Cover</h3>
+          <p class="text-white/50 text-sm">Annual subscription · cancel anytime</p>
+        </div>
+
+        <!-- Pricing placeholder -->
+        <div class="bg-brand-green/10 border border-brand-green/30 rounded-xl p-4 text-center mb-6">
+          <p class="text-white/60 text-xs mb-1">From</p>
+          <!-- ⚠️  Replace with actual pricing once confirmed -->
+          <p class="font-display font-black text-3xl text-brand-green-bright">
+            £XX<span class="text-lg text-white/60 font-normal">/month</span>
+          </p>
+          <p class="text-white/50 text-xs mt-1">Pricing confirmed on request</p>
+        </div>
+
+        <a href="/cover-plan" class="btn-primary w-full justify-center">
+          Find Out More
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

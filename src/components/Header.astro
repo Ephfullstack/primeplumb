@@ -1,0 +1,107 @@
+---
+import { SITE } from '../data/site';
+import Icon from './Icon.astro';
+
+const navLinks = [
+  { href: '/',             label: 'Home' },
+  { href: '/new-boilers',  label: 'New Boilers' },
+  { href: '/services',     label: 'Services' },
+  { href: '/cover-plan',   label: 'Cover Plan' },
+  { href: '/about',        label: 'About' },
+  { href: '/contact',      label: 'Contact' },
+];
+
+const current = Astro.url.pathname;
+---
+
+<header id="site-header" class="sticky top-0 z-50 bg-brand-navy shadow-lg shadow-brand-navy/20">
+  <div class="container-lg flex items-center justify-between h-[70px]">
+
+    <!-- Logo -->
+    <a href="/" class="flex items-center gap-2 shrink-0" aria-label="PrimePlumb Home">
+      <img src="/images/logo.jpg" alt="PrimePlumb logo" width="44" height="44"
+           class="w-11 h-11 rounded-lg object-cover"
+           onerror="this.style.display='none'" />
+      <span class="font-display font-bold text-xl text-white leading-none">
+        Prime<span class="text-brand-green-bright">Plumb</span>
+      </span>
+    </a>
+
+    <!-- Desktop nav -->
+    <nav class="hidden lg:flex items-center gap-1" aria-label="Main navigation">
+      {navLinks.map(link => (
+        <a href={link.href}
+           class={`px-3 py-2 rounded-lg text-sm font-semibold transition-colors ${
+             current === link.href
+               ? 'text-brand-green-bright'
+               : 'text-white/80 hover:text-white hover:bg-white/10'
+           }`}>
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <!-- Right: phone + CTA -->
+    <div class="hidden sm:flex items-center gap-3">
+      <a href={SITE.phoneLink}
+         class="flex items-center gap-1.5 text-white font-bold text-sm hover:text-brand-green-bright transition-colors"
+         onclick="typeof gtag!=='undefined'&&gtag('event','click',{event_category:'contact',event_label:'header-phone'})">
+        <Icon name="phone" class="w-4 h-4" />
+        {SITE.phone}
+      </a>
+      <a href="#quote" class="btn-primary !py-2.5 !px-5 !text-sm">
+        Get Free Quote
+      </a>
+    </div>
+
+    <!-- Mobile: phone icon + hamburger -->
+    <div class="flex lg:hidden items-center gap-2">
+      <a href={SITE.phoneLink}
+         class="flex items-center justify-center w-9 h-9 rounded-lg bg-brand-green text-white"
+         aria-label={`Call ${SITE.phone}`}>
+        <Icon name="phone" class="w-5 h-5" />
+      </a>
+      <button id="hamburger" class="flex items-center justify-center w-9 h-9 rounded-lg text-white hover:bg-white/10"
+              aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <svg id="icon-open"  class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <nav id="mobile-menu" class="hidden lg:hidden bg-brand-navy-deep border-t border-white/10"
+       aria-label="Mobile navigation">
+    <div class="container-lg py-3 flex flex-col gap-1">
+      {navLinks.map(link => (
+        <a href={link.href}
+           class={`px-4 py-3 rounded-lg font-semibold text-sm transition-colors ${
+             current === link.href
+               ? 'text-brand-green-bright bg-white/5'
+               : 'text-white/80 hover:text-white hover:bg-white/10'
+           }`}>
+          {link.label}
+        </a>
+      ))}
+      <a href={SITE.phoneLink} class="mt-2 btn-primary !justify-start">
+        <Icon name="phone" class="w-4 h-4" />
+        Call {SITE.phone}
+      </a>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const btn  = document.getElementById('hamburger')!;
+  const menu = document.getElementById('mobile-menu')!;
+  const open = document.getElementById('icon-open')!;
+  const close= document.getElementById('icon-close')!;
+
+  btn.addEventListener('click', () => {
+    const expanded = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!expanded));
+    menu.classList.toggle('hidden');
+    open.classList.toggle('hidden');
+    close.classList.toggle('hidden');
+  });
+</script>

@@ -1,0 +1,115 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import StickyMobileCallBar from '../../components/StickyMobileCallBar.astro';
+import FinalCTA from '../../components/FinalCTA.astro';
+import Footer from '../../components/Footer.astro';
+import Icon from '../../components/Icon.astro';
+import QuoteFunnel from '../../components/QuoteFunnel';
+import { AREA_LIST } from '../../data/areas';
+import { SITE } from '../../data/site';
+
+export const getStaticPaths: GetStaticPaths = async () => {
+  return AREA_LIST.map(area => ({
+    params: { area: area.slug },
+    props:  { area },
+  }));
+};
+
+const { area } = Astro.props;
+
+const areaServices = [
+  { icon: 'flame',        title: 'New Boiler Installation', href: '/new-boilers' },
+  { icon: 'wrench',       title: 'Boiler Repair',           href: '/services#repair' },
+  { icon: 'cog',          title: 'Annual Boiler Service',   href: '/services#service' },
+  { icon: 'droplet',      title: 'Plumbing & Heating',      href: '/services#plumbing' },
+  { icon: 'bolt',         title: 'Emergency Call-Out',       href: '/contact' },
+  { icon: 'shield-check', title: 'Cover Plan',              href: '/cover-plan' },
+];
+
+const trustPoints = [
+  { icon: 'pin',          title: 'Genuinely Local',      desc: `Based in Merthyr Tydfil, covering ${area.name} with no extra travel charges.` },
+  { icon: 'shield-check', title: 'Gas Safe Registered',  desc: 'All gas work carried out to Gas Safe standards, certified and compliant.' },
+  { icon: 'pound',        title: 'Fixed Prices',         desc: 'You get a fixed quote before we start. No surprises on the day.' },
+];
+---
+
+<Layout
+  title={`Boiler Installation & Plumbing ${area.name} | PrimePlumb`}
+  description={`Gas Safe boiler installation and plumbing in ${area.name}, ${area.county}. Fixed price, next-day available. Call PrimePlumb on 07508 767023.`}
+>
+  <Header />
+
+  <main>
+    <!-- Hero -->
+    <section class="bg-brand-navy-deep text-white section-pad">
+      <div class="container-lg">
+        <div class="max-w-2xl">
+          <span class="section-label !text-brand-green-bright">{area.county}</span>
+          <h1 class="font-display font-black text-4xl md:text-5xl text-white leading-tight mb-4">
+            Boiler Installation &amp; Plumbing in {area.name}
+          </h1>
+          <p class="text-white/70 text-lg mb-6">{area.description}</p>
+          <div class="flex flex-wrap gap-3">
+            <a href="#quote" class="btn-primary">Get a Free Quote</a>
+            <a href={SITE.phoneLink} class="btn-secondary">Call {SITE.phone}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services in area -->
+    <section class="section-pad bg-white">
+      <div class="container-lg">
+        <div class="text-center mb-10">
+          <h2 class="section-title">Services in {area.name}</h2>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {areaServices.map(s => (
+            <a href={s.href} class="card flex items-center gap-4 no-underline group hover:border-brand-blue/30">
+              <Icon name={s.icon} class="w-8 h-8 text-brand-green shrink-0" />
+              <span class="font-display font-bold text-brand-navy text-sm group-hover:text-brand-blue transition-colors">{s.title}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Quote funnel -->
+    <section id="quote" class="section-pad bg-brand-navy">
+      <div class="container-md">
+        <div class="text-center mb-8">
+          <h2 class="font-display font-black text-3xl text-white">
+            Free Fixed Quote for {area.name}
+          </h2>
+          <p class="text-white/60 mt-2 text-sm">Takes 60 seconds. Nathan calls you back.</p>
+        </div>
+        <div class="max-w-xl mx-auto bg-white/5 border border-white/10 rounded-2xl p-6 md:p-8">
+          <QuoteFunnel client:load />
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust + local -->
+    <section class="section-pad bg-white">
+      <div class="container-md text-center">
+        <h2 class="section-title mb-4">Why Choose PrimePlumb in {area.name}?</h2>
+        <div class="grid sm:grid-cols-3 gap-5 mt-8">
+          {trustPoints.map(r => (
+            <div class="card text-left">
+              <Icon name={r.icon} class="w-8 h-8 text-brand-green mb-2" />
+              <h3 class="font-display font-bold text-brand-navy text-sm mb-1">{r.title}</h3>
+              <p class="text-gray-500 text-xs leading-relaxed">{r.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <FinalCTA />
+  </main>
+
+  <Footer />
+  <StickyMobileCallBar />
+</Layout>

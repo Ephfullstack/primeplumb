@@ -1,0 +1,48 @@
+---
+import { Icon as LucideIcon } from 'astro-icon/components';
+
+interface Props {
+  name: string;
+  class?: string;
+}
+
+const { name, class: cls = 'w-6 h-6' } = Astro.props;
+
+// Semantic name → Lucide icon (stroke-based, 1.5px weight, 24×24)
+const map: Record<string, string> = {
+  'flame':          'lucide:flame',
+  'droplet':        'lucide:droplet',
+  'shield-check':   'lucide:shield-check',
+  'home':           'lucide:house',
+  'wrench':         'lucide:wrench',
+  'bolt':           'lucide:zap',
+  'clock':          'lucide:clock',
+  'pin':            'lucide:map-pin',
+  'pound':          'lucide:pound-sterling',
+  'check-circle':   'lucide:circle-check',
+  'cog':            'lucide:settings-2',
+  'gift':           'lucide:gift',
+  'leaf':           'lucide:leaf',
+  'star':           'lucide:star',
+  'phone':          'lucide:phone',
+  'mail':           'lucide:mail',
+  'arrow-right':    'lucide:arrow-right',
+  'chevron-down':   'lucide:chevron-down',
+  'user':           'lucide:user',
+  'document-check': 'lucide:file-check-2',
+  'calendar':       'lucide:calendar',
+  'sparkles':       'lucide:sparkles',
+  'tag':            'lucide:tag',
+  'check':          'lucide:check',
+  'x':              'lucide:x',
+  'clipboard':      'lucide:clipboard-list',
+  'camera':         'lucide:camera',
+  'building':       'lucide:building-2',
+  'message-circle': 'lucide:message-circle',
+  'help-circle':    'lucide:circle-help',
+};
+
+const resolved = map[name] ?? `lucide:${name}`;
+---
+
+<LucideIcon name={resolved} class={cls} aria-hidden="true" focusable="false" />

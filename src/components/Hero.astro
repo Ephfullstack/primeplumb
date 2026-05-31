@@ -1,0 +1,173 @@
+---
+import { SITE } from '../data/site';
+import Icon from './Icon.astro';
+
+const stats = [
+  { value: 'Next-Day',  label: 'Installation Available',       icon: 'bolt'          },
+  { value: '£300+',     label: 'Free Extras With Every Boiler', icon: 'gift'          },
+  { value: '10-Year',   label: 'Warranty Available',            icon: 'shield-check'  },
+  { value: 'Gas Safe',  label: 'Registered Engineer',           icon: 'document-check'},
+] as const;
+---
+
+<!--
+  ⚠️  HERO IMAGE: hero.jpg shows the PrimePlumb van — the van's side signwriting
+  includes the correct phone number BUT also shows Evergreen Eco Solutions
+  email/URL in small text. The gradient overlay covers this in situ.
+  Replace with a clean photo (house only, no van text) before full launch.
+-->
+<section class="relative flex flex-col overflow-hidden bg-brand-navy-deep">
+
+  <!-- === Background layers === -->
+  <div class="absolute inset-0 pointer-events-none select-none">
+
+    <!-- Real PrimePlumb header image — positioned right to show the house, gradient covers van/text -->
+    <div class="absolute inset-0 bg-no-repeat bg-cover"
+         style="background-image:url('/images/hero.jpg'); background-position:68% center; opacity:0.38;"></div>
+
+    <!-- Dark left→right gradient: opaque left (content), fades right (house shows through) -->
+    <div class="absolute inset-0"
+         style="background:linear-gradient(105deg,rgba(5,43,94,0.97) 0%,rgba(5,43,94,0.93) 30%,rgba(4,57,122,0.78) 55%,rgba(4,57,122,0.30) 100%);"></div>
+
+    <!-- Subtle decorative glow circles -->
+    <div class="absolute -top-32 -right-32 w-[500px] h-[500px] rounded-full pointer-events-none"
+         style="background:radial-gradient(circle,rgba(47,159,232,0.12) 0%,transparent 70%);"></div>
+    <div class="absolute bottom-10 -left-20 w-80 h-80 rounded-full pointer-events-none"
+         style="background:radial-gradient(circle,rgba(95,191,46,0.10) 0%,transparent 70%);"></div>
+  </div>
+
+  <!-- === Main hero content === -->
+  <div class="relative z-10 flex-1 flex items-center min-h-[88vh]">
+    <div class="container-lg w-full py-20 md:py-28">
+      <div class="grid lg:grid-cols-[1fr_400px] gap-10 lg:gap-16 items-center">
+
+        <!-- ── Copy column ── -->
+        <div>
+
+          <!-- Trust pill -->
+          <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20
+                      backdrop-blur-sm text-white text-xs font-bold uppercase tracking-widest
+                      px-4 py-2 rounded-full mb-8">
+            <span class="w-1.5 h-1.5 rounded-full bg-brand-green animate-pulse shrink-0"></span>
+            Gas Safe Registered &nbsp;·&nbsp; Merthyr Tydfil &nbsp;·&nbsp; South Wales
+          </div>
+
+          <!-- H1 -->
+          <h1 class="font-display font-black text-white leading-[0.92] tracking-tight mb-6"
+              style="font-size:clamp(2.8rem,7vw,5.5rem);">
+            South Wales'<br>
+            <em class="not-italic" style="color:#7FE000;">Trusted</em><br>
+            Boiler &amp; Heating<br>
+            Engineers.
+          </h1>
+
+          <!-- Subheadline -->
+          <p class="text-white/70 text-lg md:text-xl leading-relaxed mb-8 max-w-xl">
+            Fixed-price installations by a Gas Safe registered engineer.
+            Next-day availability, <strong class="text-white">£300+ in free extras</strong> with every boiler,
+            and a price that never changes once quoted.
+          </p>
+
+          <!-- CTAs -->
+          <div class="flex flex-wrap gap-4 mb-10">
+            <a href="#quote"
+               class="group inline-flex items-center gap-2.5 bg-brand-green text-white font-bold
+                      px-9 py-4 rounded-xl text-lg shadow-2xl shadow-brand-green/30
+                      hover:bg-green-500 active:scale-[0.98] transition-all duration-150">
+              Get My Fixed Quote
+              <Icon name="arrow-right" class="w-5 h-5 group-hover:translate-x-0.5 transition-transform" />
+            </a>
+            <a href={SITE.phoneLink}
+               onclick="typeof gtag!=='undefined'&&gtag('event','click',{event_category:'contact',event_label:'hero-call'})"
+               class="inline-flex items-center gap-2.5 border-2 border-white/40 text-white font-bold
+                      px-9 py-4 rounded-xl text-lg backdrop-blur-sm
+                      hover:bg-white hover:text-brand-navy active:scale-[0.98] transition-all duration-150">
+              <Icon name="phone" class="w-5 h-5" />
+              {SITE.phone}
+            </a>
+          </div>
+
+          <!-- Three pillars -->
+          <div class="flex flex-wrap gap-x-6 gap-y-2.5">
+            {[
+              { icon: 'droplet',       label: 'Expert Plumbing'        },
+              { icon: 'shield-check',  label: 'Reliable Service'       },
+              { icon: 'home',          label: 'Warm Homes, Lower Bills' },
+            ].map(p => (
+              <div class="flex items-center gap-2 text-white/65 text-sm">
+                <Icon name={p.icon as any} class="w-4 h-4 text-brand-green shrink-0" />
+                <span class="font-semibold">{p.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- ── Right column: floating trust card (desktop only) ── -->
+        <div class="hidden lg:flex flex-col gap-4">
+
+          <!-- Offer summary card -->
+          <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-6">
+            <div class="flex items-center gap-3 mb-4 pb-4 border-b border-white/10">
+              <div class="w-10 h-10 rounded-xl bg-brand-green/20 flex items-center justify-center shrink-0">
+                <Icon name="bolt" class="w-5 h-5 text-brand-green-bright" />
+              </div>
+              <div>
+                <p class="text-white font-bold text-sm">Emergency Fast-Track</p>
+                <p class="text-white/50 text-xs">Book today, installed tomorrow</p>
+              </div>
+            </div>
+            <ul class="space-y-2.5">
+              {[
+                { icon: 'check-circle', text: 'Free smart thermostat'    },
+                { icon: 'check-circle', text: 'Free first-year service'  },
+                { icon: 'check-circle', text: 'Free magnetic filter'     },
+                { icon: 'check-circle', text: 'Fixed price, guaranteed' },
+              ].map(item => (
+                <li class="flex items-center gap-2 text-white/80 text-sm">
+                  <Icon name={item.icon as any} class="w-4 h-4 text-brand-green shrink-0" />
+                  {item.text}
+                </li>
+              ))}
+            </ul>
+            <a href="#quote"
+               class="mt-5 flex items-center justify-center gap-2 bg-brand-green text-white
+                      font-bold py-3 rounded-xl text-sm hover:bg-green-500 transition-colors">
+              Get Your Fixed Price
+              <Icon name="arrow-right" class="w-4 h-4" />
+            </a>
+          </div>
+
+          <!-- Gas Safe badge card -->
+          <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl px-5 py-3.5 flex items-center gap-4">
+            <div class="w-10 h-10 rounded-full bg-yellow-400/20 border-2 border-yellow-400/40 flex items-center justify-center shrink-0">
+              <span class="text-yellow-400 font-black text-xs leading-none">GS</span>
+            </div>
+            <div>
+              <p class="text-white text-xs font-bold">Gas Safe Registered</p>
+              <p class="text-white/50 text-[11px]">Verify at gassaferegister.co.uk</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- === Stats strip built into bottom of hero === -->
+  <div class="relative z-10 border-t border-white/10 bg-black/30 backdrop-blur-sm">
+    <div class="container-lg">
+      <div class="grid grid-cols-2 md:grid-cols-4 divide-x divide-white/10">
+        {stats.map(s => (
+          <div class="py-5 px-4 flex flex-col sm:flex-row items-center sm:items-center gap-2 justify-center text-center sm:text-left">
+            <Icon name={s.icon as any} class="w-5 h-5 text-brand-green shrink-0" />
+            <div>
+              <div class="font-display font-black text-xl md:text-2xl leading-none" style="color:#7FE000;">
+                {s.value}
+              </div>
+              <div class="text-white/45 text-[11px] leading-tight mt-0.5">{s.label}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
