@@ -189,8 +189,8 @@ export default function QuoteFunnel() {
                 onClick={() => { setData(d => ({ ...d, serviceType: opt.value as ServiceType })); next(); }}
                 className={`option-btn py-5 ${data.serviceType === opt.value ? 'selected' : ''}`}
               >
-                <span className="text-brand-navy mb-1">{SERVICE_ICONS[opt.value]}</span>
-                <span className="text-xs font-bold text-brand-navy">{opt.label}</span>
+                <span className="text-brand-green mb-1">{SERVICE_ICONS[opt.value]}</span>
+                <span className="text-xs font-bold text-gray-100">{opt.label}</span>
               </button>
             ))}
           </div>
@@ -212,8 +212,8 @@ export default function QuoteFunnel() {
                 onClick={() => setData(d => ({ ...d, propertyType: opt.value as PropertyType }))}
                 className={`option-btn py-4 ${data.propertyType === opt.value ? 'selected' : ''}`}
               >
-                <span className="text-brand-navy mb-1">{PROPERTY_ICONS[opt.value]}</span>
-                <span className="text-xs font-bold text-brand-navy">{opt.label}</span>
+                <span className="text-brand-green mb-1">{PROPERTY_ICONS[opt.value]}</span>
+                <span className="text-xs font-bold text-gray-100">{opt.label}</span>
               </button>
             ))}
           </div>
@@ -227,7 +227,7 @@ export default function QuoteFunnel() {
                 onClick={() => setData(d => ({ ...d, bedrooms: opt.value as BedroomsType }))}
                 className={`option-btn py-3 ${data.bedrooms === opt.value ? 'selected' : ''}`}
               >
-                <span className="text-xs font-bold text-brand-navy">{opt.label}</span>
+                <span className="text-xs font-bold text-gray-100">{opt.label}</span>
               </button>
             ))}
           </div>
@@ -263,7 +263,7 @@ export default function QuoteFunnel() {
                 onClick={() => setData(d => ({ ...d, boilerType: opt.value as BoilerType }))}
                 className={`option-btn py-4 text-left gap-1 ${data.boilerType === opt.value ? 'selected' : ''}`}
               >
-                <span className="text-xs font-bold text-brand-navy">{opt.label}</span>
+                <span className="text-xs font-bold text-gray-100">{opt.label}</span>
                 <span className="text-[10px] text-gray-400">{opt.desc}</span>
               </button>
             ))}
@@ -278,7 +278,7 @@ export default function QuoteFunnel() {
                 onClick={() => setData(d => ({ ...d, boilerAge: opt.value as BoilerAge }))}
                 className={`option-btn py-3 ${data.boilerAge === opt.value ? 'selected' : ''}`}
               >
-                <span className="text-xs font-bold text-brand-navy">{opt.label}</span>
+                <span className="text-xs font-bold text-gray-100">{opt.label}</span>
               </button>
             ))}
           </div>
