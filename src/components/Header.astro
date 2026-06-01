@@ -14,7 +14,7 @@ const navLinks = [
 const current = Astro.url.pathname;
 ---
 
-<header id="site-header" class="sticky top-0 z-50 bg-brand-navy shadow-lg shadow-brand-navy/20">
+<header id="site-header" class="sticky top-0 z-50 bg-black shadow-lg shadow-black/40 border-b border-white/5">
   <div class="container-lg flex items-center justify-between h-[70px]">
 
     <!-- Logo -->
@@ -22,8 +22,8 @@ const current = Astro.url.pathname;
       <img src="/images/logo.jpg" alt="PrimePlumb logo" width="44" height="44"
            class="w-11 h-11 rounded-lg object-cover"
            onerror="this.style.display='none'" />
-      <span class="font-display font-bold text-xl text-white leading-none">
-        Prime<span class="text-brand-green-bright">Plumb</span>
+      <span class="font-display font-bold text-xl leading-none">
+        <span class="text-brand-blue-bright">Prime</span><span class="text-brand-blue">Plumb</span>
       </span>
     </a>
 
@@ -70,7 +70,7 @@ const current = Astro.url.pathname;
   </div>
 
   <!-- Mobile menu -->
-  <nav id="mobile-menu" class="hidden lg:hidden bg-brand-navy-deep border-t border-white/10"
+  <nav id="mobile-menu" class="hidden lg:hidden bg-black border-t border-white/10"
        aria-label="Mobile navigation">
     <div class="container-lg py-3 flex flex-col gap-1">
       {navLinks.map(link => (

@@ -25,7 +25,7 @@ const commitments = [
 ];
 ---
 
-<section class="section-pad bg-[#F4F7FB]">
+<section class="section-pad bg-[#111]">
   <div class="container-lg">
     <div class="grid lg:grid-cols-[1fr_1fr] gap-12 items-center">
 
@@ -35,7 +35,7 @@ const commitments = [
         <h2 class="section-title mb-4">
           The PrimePlumb<br>Commitment
         </h2>
-        <p class="text-gray-500 text-base leading-relaxed mb-6">
+        <p class="text-gray-400 text-base leading-relaxed mb-6">
           We built PrimePlumb on one idea: give South Wales homeowners the service
           they actually deserve. That means four non-negotiable standards on every single job.
         </p>
@@ -47,12 +47,12 @@ const commitments = [
       <!-- Commitment cards -->
       <div class="grid sm:grid-cols-2 gap-4">
         {commitments.map(c => (
-          <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
+          <div class="bg-[#1a1a1a] rounded-2xl p-5 border border-[#2a2a2a] hover:border-[#3a3a3a] hover:-translate-y-0.5 transition-all duration-200">
             <div class="w-11 h-11 rounded-xl bg-brand-green/10 flex items-center justify-center mb-3">
               <Icon name={c.icon as any} class="w-6 h-6 text-brand-green" />
             </div>
-            <h3 class="font-display font-bold text-brand-navy text-sm mb-1.5">{c.title}</h3>
-            <p class="text-gray-500 text-xs leading-relaxed">{c.desc}</p>
+            <h3 class="font-display font-bold text-white text-sm mb-1.5">{c.title}</h3>
+            <p class="text-gray-400 text-xs leading-relaxed">{c.desc}</p>
           </div>
         ))}
       </div>

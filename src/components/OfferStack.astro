@@ -4,12 +4,12 @@ import Icon from './Icon.astro';
 const offers = [
   {
     icon: 'wrench',
-    iconColor: 'text-blue-500',
+    iconColor: 'text-blue-400',
     value: '£100',
     title: 'Free First-Year Service',
     desc: 'A full Gas Safe annual service in year one. Keeps your warranty intact and your boiler efficient from day one.',
-    color: 'bg-blue-50 border-blue-100',
-    iconBg: 'bg-blue-100',
+    color: 'bg-blue-950/50 border-blue-800/40',
+    iconBg: 'bg-blue-900/60',
   },
   {
     icon: 'sparkles',
@@ -17,23 +17,23 @@ const offers = [
     value: '£120',
     title: 'Free Smart Thermostat',
     desc: 'Control your heating from anywhere on your phone. Homeowners typically save £150/yr; it pays for itself in weeks.',
-    color: 'bg-brand-green/5 border-brand-green/20',
-    iconBg: 'bg-brand-green/10',
+    color: 'bg-brand-green/10 border-brand-green/30',
+    iconBg: 'bg-brand-green/15',
     highlight: true,
   },
   {
     icon: 'cog',
-    iconColor: 'text-purple-500',
+    iconColor: 'text-purple-400',
     value: '£80',
     title: 'Free Magnetic Filter',
     desc: 'Captures black sludge and metal debris before it damages your new boiler, extending its life by years.',
-    color: 'bg-purple-50 border-purple-100',
-    iconBg: 'bg-purple-100',
+    color: 'bg-purple-950/50 border-purple-800/40',
+    iconBg: 'bg-purple-900/60',
   },
 ];
 ---
 
-<section class="section-pad bg-white">
+<section class="section-pad bg-black">
   <div class="container-lg">
 
     <!-- Section header -->
@@ -43,7 +43,7 @@ const offers = [
         Every Installation Comes With<br>
         <span style="color:#5FBF2E;">£300+ in Free Extras</span>
       </h2>
-      <p class="text-gray-500 max-w-lg mx-auto">
+      <p class="text-gray-400 max-w-lg mx-auto">
         Not upsells, not add-ons. These three extras are standard on every boiler we install.
         No small print.
       </p>
@@ -62,12 +62,12 @@ const offers = [
             <div class={`w-12 h-12 rounded-xl flex items-center justify-center ${o.iconBg}`}>
               <Icon name={o.icon as any} class={`w-6 h-6 ${o.iconColor}`} />
             </div>
-            <span class="font-display font-black text-2xl text-brand-navy">{o.value}</span>
+            <span class="font-display font-black text-2xl text-white">{o.value}</span>
           </div>
-          <h3 class="font-display font-bold text-base text-brand-navy mb-2 flex items-center gap-1.5">
+          <h3 class="font-display font-bold text-base text-white mb-2 flex items-center gap-1.5">
             <Icon name="check" class="w-4 h-4 text-brand-green shrink-0" />{o.title}
           </h3>
-          <p class="text-gray-600 text-sm leading-relaxed">{o.desc}</p>
+          <p class="text-gray-400 text-sm leading-relaxed">{o.desc}</p>
         </div>
       ))}
     </div>

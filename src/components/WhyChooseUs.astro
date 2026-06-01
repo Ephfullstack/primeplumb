@@ -42,7 +42,7 @@ const reasons = [
 ];
 ---
 
-<section class="section-pad bg-white">
+<section class="section-pad bg-black">
   <div class="container-lg">
     <div class="grid lg:grid-cols-[380px_1fr] gap-12 items-start">
 
@@ -52,7 +52,7 @@ const reasons = [
         <h2 class="section-title mb-4 leading-tight">
           Six Reasons South Wales Homeowners Choose PrimePlumb.
         </h2>
-        <p class="text-gray-500 leading-relaxed mb-6">
+        <p class="text-gray-400 leading-relaxed mb-6">
           We built this company on the things tradespeople rarely offer:
           straight pricing, genuine speed, and a standard of work you'd
           want in your own home.
@@ -65,17 +65,17 @@ const reasons = [
       <!-- Reasons grid -->
       <div class="grid sm:grid-cols-2 gap-4">
         {reasons.map(r => (
-          <div class="group p-5 rounded-2xl border border-gray-100 bg-[#F4F7FB] hover:bg-white hover:border-brand-blue/20 hover:shadow-md transition-all duration-200">
+          <div class="group p-5 rounded-2xl border border-[#2a2a2a] bg-[#111] hover:bg-[#1a1a1a] hover:border-brand-blue/30 hover:shadow-md transition-all duration-200">
             <div class="flex items-start gap-3 mb-3">
-              <div class="w-10 h-10 rounded-xl bg-white border border-gray-200 flex items-center justify-center shrink-0 group-hover:border-brand-blue/30 transition-colors">
+              <div class="w-10 h-10 rounded-xl bg-[#222] border border-[#333] flex items-center justify-center shrink-0 group-hover:border-brand-blue/30 transition-colors">
                 <Icon name={r.icon as any} class="w-5 h-5 text-brand-green" />
               </div>
               <div class="min-w-0">
-                <h3 class="font-display font-bold text-brand-navy text-sm leading-tight">{r.title}</h3>
+                <h3 class="font-display font-bold text-white text-sm leading-tight">{r.title}</h3>
                 <span class="text-brand-green text-[10px] font-bold uppercase tracking-wide">{r.metric}</span>
               </div>
             </div>
-            <p class="text-gray-500 text-sm leading-relaxed">{r.desc}</p>
+            <p class="text-gray-400 text-sm leading-relaxed">{r.desc}</p>
           </div>
         ))}
       </div>

@@ -7,20 +7,37 @@ import Footer from '../components/Footer.astro';
 import Icon from '../components/Icon.astro';
 import { SITE } from '../data/site';
 
-// ⚠️  Replace placeholder pricing and T&Cs with confirmed details before launch
-const planFeatures = [
-  { feature: 'Annual boiler service',             included: true  },
-  { feature: 'Priority call-out response',        included: true  },
-  { feature: 'Parts & labour for breakdowns',     included: true  },
-  { feature: 'Central heating system cover',      included: true  },
-  { feature: 'No excess on call-outs',            included: true  },
-  { feature: 'Next-day free boiler replacement*', included: true  },
+const planIncludes = [
+  'Unlimited callouts for covered faults',
+  'Labour and parts required to complete covered repairs',
+  'Plumbing repairs (leaks, burst pipes, toilets, taps, stopcocks)',
+  'Heating system repairs (radiators, valves, pump, motorised valves, pipework)',
+  'Boiler breakdown repairs',
+  'Thermostat and programmer faults',
+  'Hot water cylinder repairs',
+  'Emergency response',
+  'Next-Day Boiler Replacement Guarantee*',
+];
+
+const planExcludes = [
+  'Pre-existing faults at time of joining',
+  'Boilers deemed unsafe, obsolete, or beyond economical repair',
+  'Non-domestic or commercial properties',
+  'Gas supply pipe issues outside the property boundary',
+  'Water supply pipe from boundary to stopcock',
+  'Underfloor heating',
+  'Shower units or shower pumps',
+  'Flues requiring scaffolding to repair',
+  'Damage caused by sludge, scale, corrosion, or poor installation',
+  'Cosmetic or non-essential repairs',
+  'Structural repairs or redecoration',
+  'Faults caused by user error, tampering, or third-party damage',
 ];
 ---
 
 <Layout
   title="Boiler & Home Cover Plan Merthyr Tydfil | PrimePlumb"
-  description="PrimePlumb boiler and home cover plan. Annual service included, breakdown cover, and eligible members get a next-day replacement boiler. Merthyr Tydfil & South Wales."
+  description="PrimePlumb boiler and home cover plan. Unlimited callouts, breakdown cover, and eligible members get a next-day replacement boiler. Merthyr Tydfil & South Wales."
 >
   <Header />
 
@@ -35,7 +52,7 @@ const planFeatures = [
             <span class="text-brand-green-bright">Next-Day Replacement.</span>
           </h1>
           <p class="text-white/70 text-lg mb-6">
-            One annual subscription covers your boiler service, breakdowns, parts and labour.
+            One monthly subscription covers your boiler breakdowns, heating repairs, and parts.
             Eligible members get a brand-new boiler the next day if theirs can't be repaired.*
           </p>
           <a href={SITE.phoneLink} class="btn-primary">
@@ -45,56 +62,262 @@ const planFeatures = [
       </div>
     </section>
 
-    <!-- Plan details -->
-    <section class="section-pad bg-white">
+    <!-- Pricing + inclusions -->
+    <section class="section-pad bg-black">
       <div class="container-md">
-        <div class="text-center mb-10">
-          <span class="section-label">What's Covered</span>
-          <h2 class="section-title">Everything in the Plan</h2>
-        </div>
 
-        <!-- Feature list -->
-        <div class="card mb-10">
-          <ul class="space-y-4">
-            {planFeatures.map(f => (
-              <li class="flex items-center gap-4 py-2 border-b border-gray-100 last:border-0">
-                <div class={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 ${f.included ? 'bg-brand-green/10' : 'bg-red-50'}`}>
-                  {f.included
-                    ? <Icon name="check" class="w-4 h-4 text-brand-green" />
-                    : <Icon name="x" class="w-4 h-4 text-red-400" />
-                  }
-                </div>
-                <span class="font-semibold text-brand-navy text-sm">{f.feature}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <!-- Pricing placeholder -->
-        <div class="bg-[#F4F7FB] border-2 border-dashed border-gray-300 rounded-2xl p-8 text-center mb-10">
-          <h3 class="font-display font-bold text-xl text-brand-navy mb-2">Pricing</h3>
-          <!-- ⚠️  Replace with confirmed pricing tiers before launch -->
-          <p class="text-gray-500 text-sm max-w-md mx-auto mb-4">
-            Cover plan pricing is tailored to your boiler type, age, and property.
-            Call Nathan for a personalised quote.
+        <!-- Price card -->
+        <div class="bg-brand-navy-deep text-white rounded-2xl p-8 text-center mb-10 shadow-lg">
+          <p class="text-white/60 text-sm uppercase tracking-widest mb-2">Monthly Cover Plan</p>
+          <div class="flex items-end justify-center gap-1 mb-3">
+            <span class="font-display font-black text-6xl text-brand-green-bright">£25</span>
+            <span class="text-white/60 text-lg mb-2">/month</span>
+          </div>
+          <p class="text-white/70 text-sm mb-6 max-w-sm mx-auto">
+            No hidden excess. No call-out fees. Just one simple monthly payment for complete cover.
           </p>
           <a href={SITE.phoneLink} class="btn-primary">
-            Call {SITE.phone} for Pricing
+            Call {SITE.phone} to Join
           </a>
         </div>
 
-        <!-- T&Cs anchor -->
-        <div id="terms" class="bg-yellow-50 border border-yellow-200 rounded-xl p-5 text-sm text-yellow-900">
-          <strong>Terms & Conditions (summary):</strong>
-          <!-- ⚠️  Replace with actual T&Cs before launch -->
-          <p class="mt-2 leading-relaxed">
-            Cover plan subject to terms and conditions. Next-day boiler replacement is subject to:
-            plan eligibility, boiler age, property access, and availability of equivalent boiler.
-            Full terms provided on joining. Cover plan does not cover damage caused by improper use,
-            scale build-up in hard-water areas without a filter, or pre-existing faults at time of joining.
-            <strong>Full T&Cs available on request.</strong>
+        <!-- What's included / excluded -->
+        <div class="grid md:grid-cols-2 gap-6 mb-10">
+          <div class="card">
+            <h2 class="font-display font-bold text-lg text-white mb-4 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-brand-green/10 flex items-center justify-center shrink-0">
+                <Icon name="check" class="w-4 h-4 text-brand-green" />
+              </span>
+              What's Included
+            </h2>
+            <ul class="space-y-3">
+              {planIncludes.map(item => (
+                <li class="flex items-start gap-3 text-sm text-gray-400">
+                  <Icon name="check" class="w-4 h-4 text-brand-green shrink-0 mt-0.5" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="card">
+            <h2 class="font-display font-bold text-lg text-white mb-4 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-red-50 flex items-center justify-center shrink-0">
+                <Icon name="x" class="w-4 h-4 text-red-400" />
+              </span>
+              What's Not Included
+            </h2>
+            <ul class="space-y-3">
+              {planExcludes.map(item => (
+                <li class="flex items-start gap-3 text-sm text-gray-400">
+                  <Icon name="x" class="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <!-- Next-day replacement callout -->
+        <div class="bg-brand-green/10 border border-brand-green/20 rounded-xl p-6 mb-10">
+          <h3 class="font-display font-bold text-white mb-2">* Next-Day Boiler Replacement Guarantee</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            If your boiler breaks down during an active plan and cannot be repaired, we will replace it the next business day
+            (Monday–Friday, excluding bank holidays), subject to: safe access, stock availability, no pre-existing faults,
+            and the boiler meeting eligibility criteria at joining. Replacement is like-for-like or suitable equivalent.
+            Upgrades, relocations, or system alterations are quoted separately.
           </p>
         </div>
+
+        <!-- Full T&Cs -->
+        <div id="terms" class="bg-[#111] rounded-2xl p-6 md:p-8">
+          <h2 class="font-display font-bold text-xl text-white mb-6">Home Cover — Full Terms & Conditions</h2>
+
+          <div class="space-y-6 text-sm text-gray-400 leading-relaxed">
+
+            <div>
+              <h3 class="font-bold text-white mb-2">1. About This Agreement</h3>
+              <p>1.1 These Terms & Conditions apply to all Home Cover plans offered by us.</p>
+              <p>1.2 By joining, renewing, or using the service, you agree to these Terms & Conditions.</p>
+              <p>1.3 Your agreement begins once we accept your application and your first payment has been successfully processed.</p>
+            </div>
+
+            <div>
+              <h3 class="font-bold text-white mb-2">2. What Your Home Cover Includes</h3>
+              <ul class="list-disc list-inside space-y-1">
+                <li>Unlimited callouts for covered faults</li>
+                <li>Labour and parts required to complete covered repairs</li>
+                <li>Plumbing repairs (leaks, burst pipes, toilets, taps, stopcocks)</li>
+                <li>Heating system repairs (radiators, valves, pump, motorised valves, pipework)</li>
+                <li>Boiler breakdown repairs</li>
+                <li>Thermostat and programmer faults</li>
+                <li>Hot water cylinder repairs</li>
+                <li>Emergency response</li>
+                <li>Next-Day Boiler Replacement Guarantee (subject to Section 6)</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="font-bold text-white mb-2">3. What Is Not Included</h3>
+              <p class="mb-2">Unless purchased as an additional service, your plan does not include:</p>
+              <ul class="list-disc list-inside space-y-1">
+                <li>Pre-existing faults (see Section 5)</li>
+                <li>Boilers deemed unsafe, obsolete, or beyond economical repair at the time of joining</li>
+                <li>Non-domestic or commercial properties</li>
+                <li>Cosmetic or non-essential repairs</li>
+                <li>Gas supply pipe issues outside the property boundary</li>
+                <li>Water supply pipe from the property boundary to the stopcock</li>
+                <li>Underfloor heating</li>
+                <li>Shower units or shower pumps</li>
+                <li>Flues requiring scaffolding to repair</li>
+                <li>Damage caused by sludge, scale, corrosion or poor installation</li>
+                <li>Structural repairs, redecoration, or any work not directly related to the breakdown</li>
+                <li>Faults caused by user error, tampering, or third-party damage</li>
+              </ul>
+              <p class="mt-2">We may add or update exclusions with reasonable notice.</p>
+            </div>
+
+            <div>
+              <h3 class="font-bold text-white mb-2">4. Eligibility and Requirements</h3>
+              <p>4.1 The boiler must be a domestic gas boiler located inside the property.</p>
+              <p>4.2 The boiler must be in good working condition at the start of the agreement.</p>
+              <p>4.3 The boiler must have been professionally serviced within the past 12 months.</p>
+              <p>4.4 Proof of service may be required.</p>
+              <p>4.5 If the boiler has not been serviced, a chargeable service may be required before cover begins.</p>
+              <p>4.6 We may decline cover if the boiler is over a certain age, in poor condition, or parts are not available.</p>
+            </div>
+
+            <div>
+              <h3 class="font-bold text-white mb-2">5. Pre-Existing Faults</h3>
+              <p>5.1 We do not cover any faults or issues that existed before the start date of your plan.</p>
+              <p class="mb-2">5.2 Pre-existing faults include:</p>
+              <ul class="list-disc list-inside space-y-1">
+                <li>Visible leaks</li>
+                <li>Intermittent boiler issues</li>
+                <li>Error codes</li>
+                <li>Lack of heating or hot water</li>
+                <li>Noises, smells, or performance issues known before joining</li>
+              </ul>
+              <p class="mt-2">5.3 If our engineer discovers a pre-existing issue during the initial inspection or first visit, it must be repaired at your expense before cover can continue.</p>
+            </div>
+
+            <div>
+              <h3 class="font-bold text-white mb-2">6. Next-Day Boiler Replacement Guarantee</h3>
+              <p class="mb-2">6.1 If your boiler breaks down during an active plan and cannot be repaired, we will replace it the next day, subject to:</p>
+              <ul class="list-disc list-inside space-y-1 mb-2">
+                <li>Safe access and working conditions</li>
+                <li>Availability of stock and fitters</li>
+                <li>No pre-existing faults</li>
+                <li>The boiler meeting eligibility criteria at the time of joining</li>
+              </ul>
+              <p>6.2 "Next day" means the next business day (Monday–Friday), excluding bank holidays.</p>
+              <p>6.3 Replacement includes a like-for-like or suitable equivalent model.</p>
+              <p>6.4 Replacement does not cover upgrades, relocations, or alterations to the existing system unless quoted separately.</p>
+            </div>
+
+            <div>
+              <h3 class="font-bold text-white mb-2">7. Start Date of Cover</h3>
+              <p class="mb-2">7.1 Cover begins only after:</p>
+              <ul class="list-disc list-inside space-y-1 mb-2">
+                <li>Your application is accepted</li>
+                <li>First payment is received</li>
+                <li>Any required initial inspection is completed</li>
+                <li>Boiler passes all eligibility checks</li>
+              </ul>
+              <p>7.2 Any issues identified during inspection must be repaired before cover can start.</p>
+            </div>
+
+            <div>
+              <h3 class="font-bold text-white mb-2">8. Payments</h3>
+              <p>8.1 Payments are collected monthly by direct debit or card subscription.</p>
+              <p>8.2 If a payment fails, we will attempt to contact you.</p>
+              <p>8.3 Missed payments may lead to suspension or cancellation of your cover.</p>
+              <p>8.4 We may review and adjust prices annually; you will be notified in advance.</p>
+            </div>
+
+            <div>
+              <h3 class="font-bold text-white mb-2">9. Your Responsibilities</h3>
+              <p class="mb-2">You agree to:</p>
+              <ul class="list-disc list-inside space-y-1 mb-2">
+                <li>Provide accurate information about your boiler and plumbing system</li>
+                <li>Maintain annual servicing of your boiler</li>
+                <li>Ensure safe access for our engineers</li>
+                <li>Report faults as soon as they occur</li>
+                <li>Not allow unauthorised persons to attempt repairs</li>
+              </ul>
+              <p>Failure to meet responsibilities may invalidate your cover.</p>
+            </div>
+
+            <div>
+              <h3 class="font-bold text-white mb-2">10. Our Responsibilities</h3>
+              <p class="mb-2">We agree to:</p>
+              <ul class="list-disc list-inside space-y-1">
+                <li>Provide a qualified engineer to attend covered breakdowns</li>
+                <li>Carry out repairs promptly and safely</li>
+                <li>Provide replacement parts where available</li>
+                <li>Keep you informed of appointment times and delays</li>
+                <li>Honour the next-day replacement guarantee where applicable</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="font-bold text-white mb-2">11. Cancellation</h3>
+              <p class="font-semibold text-gray-800 mb-1">Your Right to Cancel</p>
+              <p class="mb-2">You may cancel:</p>
+              <ul class="list-disc list-inside space-y-1 mb-3">
+                <li>Within 14 days: Full refund if no callouts made</li>
+                <li>After 14 days: No refund for payments already collected</li>
+              </ul>
+              <p class="font-semibold text-gray-800 mb-1">Our Right to Cancel</p>
+              <p class="mb-2">We may cancel if:</p>
+              <ul class="list-disc list-inside space-y-1 mb-2">
+                <li>Payments are missed</li>
+                <li>Fraud or false information is provided</li>
+                <li>The boiler is unsafe or non-repairable at start of cover</li>
+                <li>Access is repeatedly denied</li>
+                <li>Abuse or unreasonable behaviour is experienced by staff</li>
+              </ul>
+              <p>We will provide notice where possible.</p>
+            </div>
+
+            <div>
+              <h3 class="font-bold text-white mb-2">12. Engineer Visits</h3>
+              <p>12.1 Engineers will attend as soon as reasonably possible.</p>
+              <p>12.2 Emergency callouts are prioritised based on severity.</p>
+              <p>12.3 If you miss an appointment without notice, a fee may apply.</p>
+            </div>
+
+            <div>
+              <h3 class="font-bold text-white mb-2">13. Limitation of Liability</h3>
+              <p class="mb-2">We are not liable for:</p>
+              <ul class="list-disc list-inside space-y-1">
+                <li>Loss of earnings, accommodation costs, or indirect losses</li>
+                <li>Pre-existing faults not disclosed at the start</li>
+                <li>Damage caused by ageing, wear and tear beyond reasonable repair</li>
+                <li>Faults caused by third parties or poor installation</li>
+                <li>Circumstances outside our control (severe weather, supply issues)</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="font-bold text-white mb-2">14. Complaints</h3>
+              <p class="mb-2">If you wish to make a complaint, contact:</p>
+              <p>PrimePlumb Customer Support</p>
+              <p>Phone: <a href={SITE.phoneLink} class="text-brand-blue-bright font-semibold underline">{SITE.phone}</a></p>
+              {/* ⚠️ Add a customer support email to src/data/site.ts and reference it here */}
+              <p>We aim to resolve complaints within 10 working days.</p>
+            </div>
+
+            <div>
+              <h3 class="font-bold text-white mb-2">15. General</h3>
+              <p>15.1 This agreement is non-transferable.</p>
+              <p>15.2 We may update these Terms & Conditions with reasonable notice.</p>
+              <p>15.3 UK law applies to this agreement.</p>
+            </div>
+
+          </div>
+        </div>
+
       </div>
     </section>
 

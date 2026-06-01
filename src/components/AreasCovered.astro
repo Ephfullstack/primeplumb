@@ -3,29 +3,29 @@ import { AREA_LIST } from '../data/areas';
 import Icon from './Icon.astro';
 ---
 
-<section class="section-pad bg-[#F4F7FB]">
+<section class="section-pad bg-[#111]">
   <div class="container-lg">
     <div class="text-center mb-10">
       <span class="section-label">Areas We Cover</span>
       <h2 class="section-title">Merthyr Tydfil &amp; the South Wales Valleys</h2>
-      <p class="text-gray-500 mt-3 max-w-xl mx-auto">
+      <p class="text-gray-400 mt-3 max-w-xl mx-auto">
         Based in Merthyr Tydfil, we serve the surrounding area. Not sure if we cover you?
-        <a href="tel:+447508767023" class="text-brand-blue font-semibold hover:underline">Call us</a>; if you're in the Valleys, we almost certainly do.
+        <a href="tel:+447508767023" class="text-brand-blue-bright font-semibold hover:underline">Call us</a>; if you're in the Valleys, we almost certainly do.
       </p>
     </div>
 
     <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
       {AREA_LIST.map(area => (
         <a href={`/areas/${area.slug}`}
-           class="flex items-center gap-2 bg-white border border-gray-200 rounded-xl px-4 py-3 text-sm font-semibold text-brand-navy hover:border-brand-blue hover:text-brand-blue hover:shadow-sm transition-all group">
-          <Icon name="pin" class="w-3.5 h-3.5 text-brand-green shrink-0 group-hover:text-brand-blue transition-colors" />
+           class="flex items-center gap-2 bg-[#1a1a1a] border border-[#333] rounded-xl px-4 py-3 text-sm font-semibold text-gray-300 hover:border-brand-blue-bright hover:text-brand-blue-bright hover:shadow-sm transition-all group">
+          <Icon name="pin" class="w-3.5 h-3.5 text-brand-green shrink-0 group-hover:text-brand-blue-bright transition-colors" />
           {area.name}
         </a>
       ))}
     </div>
 
-    <p class="text-center text-gray-400 text-sm mt-6">
-      Don't see your area? <a href="/contact" class="text-brand-blue hover:underline">Get in touch</a>. We cover a wide radius.
+    <p class="text-center text-gray-500 text-sm mt-6">
+      Don't see your area? <a href="/contact" class="text-brand-blue-bright hover:underline">Get in touch</a>. We cover a wide radius.
     </p>
   </div>
 </section>

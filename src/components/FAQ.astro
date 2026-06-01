@@ -21,7 +21,7 @@ const faqs = [
   },
   {
     q: 'What is the Boiler & Home Cover Plan?',
-    a: 'Our cover plan is an annual subscription that includes your boiler service, priority call-outs, and parts and labour for breakdowns. Eligible plan members whose boiler is beyond economic repair can receive a next-day replacement boiler at no extra cost, subject to plan terms and conditions.',
+    a: 'Our cover plan is a monthly subscription (£25/month) that includes priority call-outs and parts and labour for breakdowns. Eligible plan members whose boiler is beyond economic repair can receive a next-day replacement boiler at no extra cost, subject to plan terms and conditions.',
   },
   {
     q: 'Which boiler brands do you install?',
@@ -38,7 +38,7 @@ const faqs = [
 ];
 ---
 
-<section class="section-pad bg-white">
+<section class="section-pad bg-black">
   <div class="container-md">
     <div class="text-center mb-10">
       <span class="section-label">FAQ</span>
@@ -47,12 +47,12 @@ const faqs = [
 
     <div class="space-y-3">
       {faqs.map((faq, i) => (
-        <details class="group bg-[#F4F7FB] rounded-xl overflow-hidden border border-gray-200 hover:border-brand-blue/30 transition-colors">
-          <summary class="flex items-center justify-between gap-4 px-6 py-4 cursor-pointer list-none font-semibold text-brand-navy text-sm md:text-base select-none">
+        <details class="group bg-[#111] rounded-xl overflow-hidden border border-[#2a2a2a] hover:border-brand-blue/30 transition-colors">
+          <summary class="flex items-center justify-between gap-4 px-6 py-4 cursor-pointer list-none font-semibold text-white text-sm md:text-base select-none">
             {faq.q}
-            <Icon name="chevron-down" class="w-5 h-5 text-brand-blue shrink-0 transition-transform group-open:rotate-180" />
+            <Icon name="chevron-down" class="w-5 h-5 text-brand-blue-bright shrink-0 transition-transform group-open:rotate-180" />
           </summary>
-          <div class="px-6 pb-5 text-gray-600 text-sm leading-relaxed border-t border-gray-200 pt-4">
+          <div class="px-6 pb-5 text-gray-400 text-sm leading-relaxed border-t border-[#2a2a2a] pt-4">
             {faq.a}
           </div>
         </details>

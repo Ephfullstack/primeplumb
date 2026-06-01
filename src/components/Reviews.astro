@@ -24,19 +24,19 @@ const reviews = [
 ];
 ---
 
-<section class="section-pad bg-[#F4F7FB]">
+<section class="section-pad bg-[#111]">
   <div class="container-lg">
     <div class="text-center mb-12">
       <span class="section-label">Reviews</span>
       <h2 class="section-title mb-3">Trusted by South Wales Homeowners</h2>
-      <p class="text-gray-500 max-w-md mx-auto">
+      <p class="text-gray-400 max-w-md mx-auto">
         Real feedback from customers across Merthyr Tydfil and the surrounding Valleys.
       </p>
     </div>
 
     <div class="grid md:grid-cols-3 gap-5 mb-10">
       {reviews.map(r => (
-        <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm flex flex-col gap-4">
+        <div class="bg-[#1a1a1a] rounded-2xl p-6 border border-[#2a2a2a] flex flex-col gap-4">
           <div class="flex gap-0.5">
             {[1,2,3,4,5].map(() => (
               <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -44,31 +44,31 @@ const reviews = [
               </svg>
             ))}
           </div>
-          <p class="flex-1 text-gray-600 text-sm leading-relaxed">"{r.text}"</p>
-          <div class="flex items-center gap-3 pt-2 border-t border-gray-100">
-            <div class="w-9 h-9 rounded-full bg-brand-navy/5 flex items-center justify-center shrink-0">
-              <Icon name="user" class="w-5 h-5 text-brand-navy/40" />
+          <p class="flex-1 text-gray-400 text-sm leading-relaxed">"{r.text}"</p>
+          <div class="flex items-center gap-3 pt-2 border-t border-[#2a2a2a]">
+            <div class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center shrink-0">
+              <Icon name="user" class="w-5 h-5 text-gray-500" />
             </div>
             <div class="min-w-0">
-              <p class="font-display font-bold text-brand-navy text-sm">{r.author}</p>
-              <p class="text-gray-400 text-xs">{r.location} &middot; {r.service}</p>
+              <p class="font-display font-bold text-white text-sm">{r.author}</p>
+              <p class="text-gray-500 text-xs">{r.location} &middot; {r.service}</p>
             </div>
             <div class="ml-auto shrink-0">
-              <span class="text-[10px] font-bold text-gray-300 uppercase tracking-wide">Google</span>
+              <span class="text-[10px] font-bold text-gray-600 uppercase tracking-wide">Google</span>
             </div>
           </div>
         </div>
       ))}
     </div>
 
-    <div class="bg-white rounded-2xl border-2 border-dashed border-gray-200 p-8 text-center">
+    <div class="bg-[#1a1a1a] rounded-2xl border-2 border-dashed border-[#333] p-8 text-center">
       <div class="flex justify-center mb-3">
         <Icon name="star" class="w-10 h-10 text-amber-400" />
       </div>
-      <h3 class="font-display font-bold text-brand-navy text-lg mb-2">
+      <h3 class="font-display font-bold text-white text-lg mb-2">
         Had a great experience with PrimePlumb?
       </h3>
-      <p class="text-gray-500 text-sm mb-5 max-w-sm mx-auto">
+      <p class="text-gray-400 text-sm mb-5 max-w-sm mx-auto">
         Your honest review helps other South Wales homeowners choose with confidence.
         Takes 60 seconds on Google.
       </p>

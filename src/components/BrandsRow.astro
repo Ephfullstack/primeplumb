@@ -2,19 +2,19 @@
 import { BOILER_BRANDS } from '../data/site';
 ---
 
-<section class="py-10 bg-[#F4F7FB] border-y border-gray-200">
+<section class="py-10 bg-[#111] border-y border-[#222]">
   <div class="container-lg">
-    <p class="text-center text-xs font-bold text-gray-400 uppercase tracking-widest mb-6">
+    <p class="text-center text-xs font-bold text-gray-500 uppercase tracking-widest mb-6">
       Boiler brands we install &amp; service
     </p>
     <div class="flex flex-wrap items-center justify-center gap-4 md:gap-8">
       {BOILER_BRANDS.map(brand => (
-        <div class="bg-white rounded-xl border border-gray-200 px-5 py-3 shadow-sm">
-          <span class="font-display font-bold text-brand-navy text-sm">{brand}</span>
+        <div class="bg-[#1a1a1a] rounded-xl border border-[#333] px-5 py-3">
+          <span class="font-display font-bold text-gray-200 text-sm">{brand}</span>
         </div>
       ))}
     </div>
-    <p class="text-center text-xs text-gray-400 mt-4">
+    <p class="text-center text-xs text-gray-500 mt-4">
       All boilers are A-rated for energy efficiency and supplied with up to 10-year manufacturer's warranty.
     </p>
   </div>
