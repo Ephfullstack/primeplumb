@@ -71,7 +71,7 @@ const steps = [
     <OfferStack />
 
     <!-- Boiler types -->
-    <section class="section-pad bg-white">
+    <section class="section-pad bg-black">
       <div class="container-lg">
         <div class="text-center mb-10">
           <span class="section-label">Boiler Types</span>
@@ -80,21 +80,21 @@ const steps = [
         <div class="grid md:grid-cols-3 gap-6">
           {boilerTypes.map(b => (
             <div class="card">
-              <div class="w-12 h-12 rounded-xl bg-brand-navy/5 flex items-center justify-center mb-4">
-                <Icon name={b.icon} class="w-7 h-7 text-brand-navy" />
+              <div class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center mb-4">
+                <Icon name={b.icon} class="w-7 h-7 text-gray-300" />
               </div>
-              <h3 class="font-display font-bold text-lg text-brand-navy mb-1">{b.title}</h3>
+              <h3 class="font-display font-bold text-lg text-white mb-1">{b.title}</h3>
               <p class="text-brand-green text-xs font-bold mb-2">{b.best}</p>
-              <p class="text-gray-600 text-sm leading-relaxed">{b.desc}</p>
+              <p class="text-gray-400 text-sm leading-relaxed">{b.desc}</p>
             </div>
           ))}
         </div>
-        <p class="text-center text-gray-400 text-sm mt-6">Not sure which is right for you? Nathan will advise during your free quote call.</p>
+        <p class="text-center text-gray-500 text-sm mt-6">Not sure which is right for you? Nathan will advise during your free quote call.</p>
       </div>
     </section>
 
     <!-- How it works -->
-    <section class="section-pad bg-[#F4F7FB]">
+    <section class="section-pad bg-[#111]">
       <div class="container-lg">
         <div class="text-center mb-10">
           <span class="section-label">How It Works</span>
@@ -106,8 +106,8 @@ const steps = [
               <div class="w-10 h-10 rounded-full bg-brand-green text-white font-display font-black text-lg flex items-center justify-center mx-auto mb-4">
                 {s.n}
               </div>
-              <h3 class="font-display font-bold text-base text-brand-navy mb-2">{s.title}</h3>
-              <p class="text-gray-500 text-sm leading-relaxed">{s.desc}</p>
+              <h3 class="font-display font-bold text-base text-white mb-2">{s.title}</h3>
+              <p class="text-gray-400 text-sm leading-relaxed">{s.desc}</p>
             </div>
           ))}
         </div>
