@@ -22,7 +22,7 @@ export default function CookieBanner() {
 
   return (
     <div className="fixed bottom-0 left-0 right-0 z-[100] md:bottom-4 md:left-4 md:right-auto md:max-w-sm
-                    bg-brand-navy-deep border border-white/20 shadow-2xl
+                    bg-black border border-white/10 shadow-2xl
                     md:rounded-2xl p-5 text-white">
       <p className="text-sm text-white/80 mb-4 leading-relaxed">
         We use cookies to analyse site traffic and improve your experience.{' '}

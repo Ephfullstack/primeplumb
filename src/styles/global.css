@@ -57,13 +57,13 @@
   }
   /* Quote funnel option button */
   .option-btn {
-    @apply flex flex-col items-center justify-center gap-2 p-4 rounded-xl border-2 border-gray-200
-           bg-white text-ink font-semibold text-sm text-center cursor-pointer
+    @apply flex flex-col items-center justify-center gap-2 p-4 rounded-xl border-2 border-[#333]
+           bg-[#1a1a1a] text-gray-100 font-semibold text-sm text-center cursor-pointer
            hover:border-brand-green hover:bg-brand-green/5
            transition-all duration-150 select-none;
   }
   .option-btn.selected {
-    @apply border-brand-green bg-brand-green/10 text-brand-navy;
+    @apply border-brand-green bg-brand-green/10 text-white;
   }
 }
 
